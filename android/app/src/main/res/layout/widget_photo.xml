@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_back" android:clipToOutline="true">
+<ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical" android:background="@drawable/widget_scrim" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="30dp" android:paddingBottom="14dp">
+<TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="#FFFFFF" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
+<TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#E6F1F3" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout></FrameLayout>

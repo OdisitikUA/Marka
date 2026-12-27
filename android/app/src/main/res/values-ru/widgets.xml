@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_map">Моя карта</string>
+    <string name="widget_country">Страна</string>
+    <string name="widget_photo">Воспоминание</string>
+    <string name="widget_map_about">Посещённые страны на карте мира</string>
+    <string name="widget_country_about">Виза, курс валюты и цена eSIM для одной страны</string>
+    <string name="widget_photo_about">Фото из ваших поездок</string>
+    <string name="widget_open_first">Сначала откройте Marka один раз</string>
+    <string name="widget_choose">Найти страну</string>
+    <string name="widget_nothing">Ничего не нашлось. Попробуйте другое слово.</string>
+</resources>

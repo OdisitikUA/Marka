@@ -1,0 +1,27 @@
+import fs from 'fs';import{createRequire}from'module';const require=createRequire(import.meta.url);
+const ts=require('topojson-server'),tc=require('topojson-client'),tm=require('topojson-simplify'),d3=require('d3-geo'),flags=require('country-flag-icons/string/3x2'),wc=require('world-countries');
+const D='tools/cache/',rd=f=>JSON.parse(fs.readFileSync(D+f)).features;
+const u=rd('ne_10m_admin_0_countries_ukr.json'),d=rd('ne_10m_admin_0_countries.json');
+const fix={'Dhekelia Sovereign Base Area':'CY','Akrotiri Sovereign Base Area':'CY','US Naval Base Guantanamo Bay':'CU','Bir Tawil':'SD','Somaliland':'SO','Northern Cyprus':'CY','CN-TW':'TW'};
+let fs_=u.filter(f=>f.properties.ADMIN!=='Republic of Serbia'&&f.properties.ADMIN!=='Serbia').concat(d.filter(f=>/^(Republic of )?Serbia$|^Kosovo$/.test(f.properties.ADMIN)));
+const by={};for(const f of fs_){let c=f.properties.ISO_A2_EH;const n=f.properties.ADMIN;if(!c||c.length!==2||c==='-99'||n==='Kosovo')c=n==='Kosovo'?'XK':fix[n]||fix[c];
+ if(n==='Ashmore and Cartier Islands')c='AU';if(n==='Clipperton Island')c='FR';if(!c)continue;(by[c]=by[c]||[]).push(f.geometry)}
+delete by.SKIP;
+const fc=Object.entries(by).map(([c,g])=>({type:'Feature',id:c,properties:{},geometry:{type:'MultiPolygon',coordinates:g.flatMap(x=>x.type==='Polygon'?[x.coordinates]:x.coordinates)}}));
+const build=(w,minRing,q,name)=>{let t=ts.topology({c:{type:'FeatureCollection',features:fc}},1e6);t=tm.presimplify(t);t=tm.simplify(t,w);
+ t=tm.filter(t,tm.filterAttachedWeight(t,minRing));t=tc.quantize(t,q);t.objects.c.geometries.forEach(g=>delete g.properties);
+ const s='// Borders: Natural Earth (public domain)\nwindow.'+name+'='+JSON.stringify(t)+';\n';fs.writeFileSync('www/data/'+name.toLowerCase()+'.js',s);
+ console.log(name,s.length,t.objects.c.geometries.filter(g=>g.arcs&&g.arcs.length).length,t.arcs.reduce((a,b)=>a+b.length,0));return t};
+build(.06,.05,1e4,'GEO_LO');const hi=build(.003,.0006,1e5,'GEO_HI');
+const feats=tc.feature(hi,hi.objects.c).features;const bb=feats.map(f=>f.geometry?d3.geoBounds(f):null);
+const where=(x,y,g)=>{for(let i=0;i<feats.length;i++){const b=bb[i];if(!b||y<b[0][1]||y>b[1][1]||(b[0][0]<=b[1][0]&&(x<b[0][0]||x>b[1][0])))continue;if(d3.geoContains(feats[i],[x,y]))return feats[i].id}return g};
+const ne=JSON.parse(fs.readFileSync(D+'ne_10m_populated_places.json')).features.map(f=>{const p=f.properties,[x,y]=f.geometry.coordinates;return[p.NAME_EN||p.NAME,p.NAME_RU||'',p.NAME_UK||'',+y.toFixed(3),+x.toFixed(3),where(x,y,p.ISO_A2),Math.round(p.POP_MAX/1000),p.ADM0CAP?1:0,p.SCALERANK]});
+const grid={};ne.forEach(c=>{(grid[Math.round(c[3])+','+Math.round(c[4])]??=[]).push(c)});
+const near=(y,x)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const c of grid[(Math.round(y)+a)+','+(Math.round(x)+b)]||[])if(Math.hypot(c[3]-y,(c[4]-x)*Math.cos(y/57.3))<.07)return 1;return 0};
+const extra=require('all-the-cities').filter(c=>c.population>=20000&&c.featureCode!=='PPLX').map(c=>({n:c.name,x:c.loc.coordinates[0],y:c.loc.coordinates[1],c:c.country,p:c.population})).filter(c=>!near(c.y,c.x)).sort((a,b)=>b.p-a.p);
+const all=ne.sort((a,b)=>b[6]-a[6]).concat(extra.map(c=>[c.n,'','',+c.y.toFixed(3),+c.x.toFixed(3),c.c,Math.round(c.p/1000),0,20]));
+fs.writeFileSync('www/data/cities.js','// Cities: Natural Earth (public domain), GeoNames (CC BY 4.0)\nwindow.CITIES='+JSON.stringify(all).replace(/\],\[/g,'],\n[')+';\n');
+console.log('cities',ne.length,extra.length,ne.filter(c=>/Simferopol|Kyiv|Antalya/.test(c[0])));
+const F={};for(const c of wc.map(c=>c.cca2))if(flags[c])F[c]=flags[c].replace(/<title>.*?<\/title>/,'');
+fs.writeFileSync('www/data/flags.js','// Flags: country-flag-icons (MIT)\nwindow.FLAGS='+JSON.stringify(F).replace(/","/g,'",\n"')+';\n');
+console.log('flags',Object.keys(F).length,wc.map(c=>c.cca2).filter(c=>!F[c]),'nogeo',wc.map(c=>c.cca2).filter(c=>!by[c]));
