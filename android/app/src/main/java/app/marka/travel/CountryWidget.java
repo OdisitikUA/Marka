@@ -5,12 +5,15 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.view.View;
 import android.widget.RemoteViews;
+import java.io.IOException;
+import java.io.InputStream;
 import org.json.JSONObject;
 
-/** One country: visa rule, exchange rate and eSIM price. You can add as many as you like. */
+/** One country over its landmark photo: visa rule, exchange rate and eSIM price. You can add as many as you like. */
 public class CountryWidget extends AppWidgetProvider {
 
     static final String PINNED = "app.marka.travel.PINNED";
@@ -51,30 +54,31 @@ public class CountryWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.name, c.getString(R.string.widget_open_first));
             v.setOnClickPendingIntent(R.id.root, WidgetData.open(c, id, null, null));
         } else {
-            int ink = colour(o.optString("vt"), Color.WHITE);
-            v.setInt(R.id.back, "setColorFilter", colour(o.optString("vc"), 0xFF2B7F93));
             v.setTextViewText(R.id.flag, o.optString("f"));
-            line(v, R.id.name, o.optString("n"), ink);
-            line(v, R.id.visa, o.optString("v"), ink);
-            line(v, R.id.money, o.optString("m"), ink);
-            line(v, R.id.sim, o.optString("e"), ink);
+            line(v, R.id.name, o.optString("n"));
+            line(v, R.id.visa, o.optString("v"));
+            line(v, R.id.money, o.optString("m"));
+            line(v, R.id.sim, o.optString("e"));
+            Bitmap photo = photo(c, code);
+            if (photo != null) v.setImageViewBitmap(R.id.photo, photo);
             v.setOnClickPendingIntent(R.id.root, WidgetData.open(c, id, "country", code));
         }
         m.updateAppWidget(id, v);
     }
 
-    private static void line(RemoteViews v, int id, String text, int ink) {
+    private static void line(RemoteViews v, int id, String text) {
         v.setViewVisibility(id, text.isEmpty() ? View.GONE : View.VISIBLE);
         v.setTextViewText(id, text);
-        v.setTextColor(id, ink);
     }
 
-    private static int colour(String s, int other) {
-        try {
-            // "#fff" is valid in CSS but not on Android
-            return Color.parseColor(s.length() == 4 ? "#" + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2) + s.charAt(3) + s.charAt(3) : s);
-        } catch (IllegalArgumentException e) {
-            return other;
+    /** Landmark photo packed into the app by tools/photos.mjs. */
+    private static Bitmap photo(Context c, String code) {
+        BitmapFactory.Options small = new BitmapFactory.Options();
+        small.inPreferredConfig = Bitmap.Config.RGB_565;
+        try (InputStream in = c.getAssets().open("public/photos/" + code + ".webp")) {
+            return BitmapFactory.decodeStream(in, null, small);
+        } catch (IOException e) {
+            return null;
         }
     }
 }

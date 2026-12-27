@@ -33,6 +33,7 @@ public class MarkaPlugin extends Plugin {
             File dir = WidgetData.dir(c);
             WidgetData.prefs(c).edit().putString("data", call.getString("data", "{}")).commit();
             write(new File(dir, "map.png"), Base64.decode(call.getString("map", ""), Base64.DEFAULT));
+            write(new File(dir, "been.png"), Base64.decode(call.getString("been", ""), Base64.DEFAULT));
 
             JSONArray in = new JSONArray(call.getString("photos", "[]"));
             JSONArray out = new JSONArray();
@@ -98,18 +99,26 @@ public class MarkaPlugin extends Plugin {
         try {
             File dir = new File(getContext().getCacheDir(), "share");
             dir.mkdirs();
-            File f = new File(dir, "marka-backup.json");
+            File f = new File(dir, "maptale-backup.json");
             write(f, call.getString("data", "").getBytes(StandardCharsets.UTF_8));
             Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
             Intent send = new Intent(Intent.ACTION_SEND)
                 .setType("application/json")
                 .putExtra(Intent.EXTRA_STREAM, uri)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            getActivity().startActivity(Intent.createChooser(send, "marka-backup.json"));
+            getActivity().startActivity(Intent.createChooser(send, "maptale-backup.json"));
             call.resolve();
         } catch (Exception e) {
             call.reject("Backup was not shared: " + e.getMessage(), e);
         }
+    }
+
+    /** Opens the share dialog with a text, used for the friend code. */
+    @PluginMethod
+    public void shareText(PluginCall call) {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.getString("text", ""));
+        getActivity().startActivity(Intent.createChooser(send, "Maptale"));
+        call.resolve();
     }
 
     private static void write(File f, byte[] b) throws java.io.IOException {

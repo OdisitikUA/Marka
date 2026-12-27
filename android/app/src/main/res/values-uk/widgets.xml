@@ -6,7 +6,7 @@
     <string name="widget_map_about">Відвідані країни на карті світу</string>
     <string name="widget_country_about">Віза, курс валюти та ціна eSIM для однієї країни</string>
     <string name="widget_photo_about">Фото з ваших подорожей</string>
-    <string name="widget_open_first">Спочатку відкрийте Marka один раз</string>
+    <string name="widget_open_first">Спочатку відкрийте Maptale один раз</string>
     <string name="widget_choose">Знайти країну</string>
     <string name="widget_nothing">Нічого не знайдено. Спробуйте інше слово.</string>
 </resources>

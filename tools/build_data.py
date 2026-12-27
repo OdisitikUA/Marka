@@ -26,6 +26,8 @@ for c,(p,n) in ppp.items():
     if .12<x<1.6 and c not in('IR','LB','YE','SS','ZW'): lvl[c]=round(x,2)
     else: print('drop',c,n,round(x,3))
 print('no fx match',miss); print(len(lvl),{k:lvl.get(k) for k in('UA','PL','TH','CH','US','TR','JP','DE','EG')})
+pop={}
+for r in csv.DictReader(open(D+'population.csv')): pop[r['Country Code']]=round(float(r['Value'])/1e6,3)  # last year wins
 rates=json.load(open(D+'exchange-rates.json'))['rates']
 name2={norm(c['name']['common']):c['cca2'] for c in wc}
 name2.update({norm(k):v for k,v in {'Czechia':'CZ','Macau':'MO','Turkey':'TR','Vatican City':'VA','US Virgin Islands':'VI','United States Virgin Islands':'VI',"Cote d'Ivoire":'CI','Republic of the Congo':'CG','DR Congo':'CD','Curaçao':'CW','Réunion':'RE','Saint Martin':'MF'}.items()})
@@ -40,6 +42,7 @@ for c2,w in W.items():
     d=recs.get(c2); o={'r':w['region'],'s':w['subregion'],'ll':w['latlng'],'cu':list(w['currencies'])if w['currencies'] else [], 'la':list(w['languages']) if w['languages'] else [],'ar':w['area'],'cap':(w['capital'] or [''])[0]}
     i=w['idd']; 
     if i.get('root'): o['tel']=i['root']+(i['suffixes'][0] if len(i.get('suffixes',[]))==1 else '')
+    if w['cca3'] in pop:o['po']=pop[w['cca3']]
     if c2 in sim:o['sim']=sim[c2]
     if c2 in lvl:o['pl']=lvl[c2]
     if d or w.get('unMember') : o['m']=1 if (w.get('unMember') or c2 in('VA','PS')) else 0

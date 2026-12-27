@@ -1,10 +1,11 @@
 {
-  "name": "marka",
-  "version": "1.0.0",
+  "name": "maptale",
+  "version": "2.0.0",
   "private": true,
-  "description": "Marka: travel map and country guide",
+  "description": "Maptale: travel map and country guide",
   "scripts": {
     "start": "npx --yes http-server www -p 8080 -c-1",
+    "photos": "node tools/photos.mjs",
     "sync": "cap sync android",
     "data": "bash tools/fetch.sh && python3 tools/build_data.py && node tools/build_geo.mjs && node tools/build_assets.mjs"
   },
@@ -20,6 +21,7 @@
     "country-flag-icons": "^1.6.20",
     "d3-geo": "^3.1.2",
     "lucide-static": "^1.96.0",
+    "sharp": "^0.34.5",
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",

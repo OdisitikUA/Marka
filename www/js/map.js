@@ -2,7 +2,9 @@
 const M=(()=>{
 const cv=document.getElementById('map'),x=cv.getContext('2d');
 const v={lon:22,lat:34,k:1,oy:0,ox:0};let W,H,R,dpr,proj,lo,hi,hiLoading,moving=false,raf=0,labels=[],anim=0,pins=[],pinsDrawn=[],onCountry,onPins,onPress,film=null;
-const css={};const readCss=()=>{const p=document.createElement('i');document.body.append(p);for(const k of['sky','sea','sea2','land','edge','been','want','ink','card','bg']){p.style.color=`var(--${k})`;css[k]=getComputedStyle(p).color}p.remove();draw()};
+const css={};const readCss=()=>{const p=document.createElement('i');document.body.append(p);for(const k of['ink','card']){p.style.color=`var(--${k})`;css[k]=getComputedStyle(p).color}p.remove();for(const k of PK)css[k]=pcol(k);document.documentElement.style.setProperty('--sky',css.sky);hatchP=null;draw()};
+let hatchP=null;const hatch=(y,k)=>{const n=Math.round(6*k),c=document.createElement('canvas');c.width=c.height=n;const z=c.getContext('2d');z.fillStyle=isDark()?'#3b3b3b':'#fff';z.fillRect(0,0,n,n);z.strokeStyle=isDark()?'#fff':'#0c0c0c';z.lineWidth=1.7*k;for(const d of[-n,0,n]){z.beginPath();z.moveTo(d-1,n+1);z.lineTo(d+n+1,-1);z.stroke()}return y.createPattern(c,'repeat')};
+const ink=c=>{if(c!==HATCH)return c;if(!hatchP){hatchP=hatch(x,dpr);hatchP.setTransform(new DOMMatrix().scale(1/dpr))}return hatchP};
 // A tiny ring can flip when simplified and would then cover the whole globe: drop those.
 const sane=f=>{f.geometry.coordinates=f.geometry.coordinates.map(pg=>[pg[0],...pg.slice(1).filter(r=>d3.geoArea({type:'Polygon',coordinates:[[...r].reverse()]})<6)]).filter(pg=>d3.geoArea({type:'Polygon',coordinates:pg})<6);return f.geometry.coordinates.length};
 const prep=t=>topojson.feature(t,t.objects.c).features.filter(f=>f.geometry&&f.geometry.coordinates.length&&sane(f)).map(f=>{const c=d3.geoCentroid(f);let r=0;for(const pg of f.geometry.coordinates)for(const p of pg[0]){const d=d3.geoDistance(c,p);if(d>r)r=d}
@@ -14,42 +16,42 @@ function setup(){proj=(S.set.flat?d3.geoNaturalEarth1().scale(R*.42*v.k):d3.geoO
  if(S.set.flat)proj.center([0,v.lat]);proj.clipExtent([[-60,-60],[W+60,H+60]]);return proj}
 const degPx=()=>57.3/(S.set.flat?R*.42*v.k:R*v.k);
 const viewR=()=>{const r=Math.hypot(W,H)/2/(R*v.k);return S.set.flat?Math.min(3.2,r*2.6):r>=1?1.58:Math.asin(r)+.02};
-function colour(c){const m=S.set.mode;if(m==='mine'){const s=st[c];return s==='b'?css.been:s==='w'?css.want:css.land}
- if(m==='visa'){const r=visa(c);return r?VCOL[r.q]:css.land}const d=DB.c[c]||{};const val=m==='price'?d.pl:d.sim;return val==null?css.land:RAMP[bin(val,m==='price'?PB:SB)]}
-let st={};
+function colour(c){if(friend){const a=st[c]==='b',b=friend.b.includes(c);return a&&b?css.been:b?css.want:a?'#8f8f8f':css.land}const m=S.set.mode;if(m==='mine'){const s=st[c];return s==='b'?css.been:s==='w'?css.want:css.land}
+ if(m==='visa'){const r=visa(c);return r?vcol(r.q):css.land}const d=DB.c[c]||{};const val=m==='price'?d.pl:d.sim;return val==null?css.land:ramp()[bin(val,m==='price'?PB:SB)]}
+let st={},friend=null;
 function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(W)paint()})}
 function paint(){st=allStatus();setup();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
  const path=d3.geoPath(proj,x),cx=W/2+v.ox,cy=H/2-8+v.oy,r=R*v.k;
  const big=!S.set.flat&&r<Math.hypot(W,H);
  if(S.set.flat){x.fillStyle=css.sea;x.fillRect(0,0,W,H)}else{
-  if(big){const g=x.createRadialGradient(cx,cy,r*.96,cx,cy,r*1.16);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=isDark()?.28:1;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.16,0,7);x.fill();x.globalAlpha=1}
+  if(big){const w=mono()&&!isDark()?'0,0,0':'255,255,255',g=x.createRadialGradient(cx,cy,r*.96,cx,cy,r*1.16);g.addColorStop(0,`rgba(${w},.55)`);g.addColorStop(1,`rgba(${w},0)`);x.globalAlpha=isDark()?.3:mono()?.3:1;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.16,0,7);x.fill();x.globalAlpha=1}
   const g=x.createRadialGradient(cx-r*.35,cy-r*.42,r*.1,cx,cy,r);g.addColorStop(0,css.sea);g.addColorStop(1,css.sea2);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
- if(v.k<9){x.beginPath();path(grat);x.strokeStyle='rgba(255,255,255,.17)';x.lineWidth=.7;x.stroke()}
+ if(v.k<9){x.beginPath();path(grat);x.strokeStyle=mono()&&!isDark()?'rgba(0,0,0,.09)':'rgba(255,255,255,.17)';x.lineWidth=.7;x.stroke()}
  const vr=viewR(),ctr=[v.lon,v.lat],vis=f=>d3.geoDistance(ctr,f.c)<vr+f.r;
  const near=v.k>2.1&&hi&&(!moving||v.k>8),set=near?hi:lo,groups={};
  for(const f of set)if(vis(f))(groups[colour(f.id)]??=[]).push(f);
  x.lineJoin='round';
- for(const col in groups){x.beginPath();for(const f of groups[col])path(f.f);x.fillStyle=col;x.fill();x.strokeStyle=css.edge;x.lineWidth=near?.9:.6;x.stroke()}
+ for(const col in groups){x.beginPath();for(const f of groups[col])path(f.f);x.fillStyle=ink(col);x.fill();x.strokeStyle=css.edge;x.lineWidth=near?.9:.6;x.stroke()}
  // tiny countries as dots
- for(const c of tiny){const px=c.ang*r*(S.set.flat?.42:1);if(px>9||d3.geoDistance(ctr,c.ll)>(S.set.flat?vr:Math.min(vr,1.5)))continue;const s=st[c.id];if(S.set.mode==='mine'&&!s&&v.k<3)continue;const p=proj(c.ll);if(!p)continue;x.beginPath();x.arc(p[0],p[1],s?4.5:3.4,0,7);x.fillStyle=colour(c.id);x.fill();x.strokeStyle=css.edge;x.lineWidth=1;x.stroke()}
- const d=film?film.done:S.set.mode==='mine'?dated():[];
- if(d.length>1){x.beginPath();path({type:'LineString',coordinates:d.map(p=>[p.lon,p.lat])});x.strokeStyle=css.ink;x.lineWidth=2;x.setLineDash([2,7]);x.lineCap='round';x.stroke();x.setLineDash([])}
- drawLabels();if(S.set.mode==='mine'||film)drawPins();
+ for(const c of tiny){const px=c.ang*r*(S.set.flat?.42:1);if(px>9||d3.geoDistance(ctr,c.ll)>(S.set.flat?vr:Math.min(vr,1.5)))continue;const s=st[c.id];if(S.set.mode==='mine'&&!s&&!friend?.b.includes(c.id)&&v.k<3)continue;const p=proj(c.ll);if(!p)continue;x.beginPath();x.arc(p[0],p[1],s?4.5:3.4,0,7);x.fillStyle=ink(colour(c.id));x.fill();x.strokeStyle=css.edge;x.lineWidth=1;x.stroke()}
+ const d=film?film.done:S.set.mode==='mine'&&!friend?dated():[];
+ if(d.length>1){x.beginPath();path({type:'LineString',coordinates:d.map(p=>[p.lon,p.lat])});x.lineCap='round';x.setLineDash([]);x.strokeStyle=isDark()?'rgba(0,0,0,.55)':'rgba(255,255,255,.75)';x.lineWidth=4;x.stroke();x.strokeStyle=css.ink;x.lineWidth=2;x.setLineDash([2,7]);x.stroke();x.setLineDash([])}
+ drawLabels();if((S.set.mode==='mine'&&!friend)||film)drawPins();
  if(focus&&!film){const f=(hi||lo).find(f=>f.id===focus);if(f){x.beginPath();path(f.f);x.strokeStyle=css.ink;x.lineWidth=2.4;x.stroke()}}}
 const grat=d3.geoGraticule().step([20,20])();let tiny=[],focus=null;
 const shown=ll=>S.set.flat||d3.geoDistance([v.lon,v.lat],ll)<1.45;
 function layout(){labels=[];if(v.k<1.9)return;setup();const vr=viewR(),r=R*v.k*(S.set.flat?.42:1),boxes=[],free=(a,b,w,h)=>{const q=[a-w/2-4,b-h/2-2,a+w/2+4,b+h/2+2];if(q[0]<4||q[2]>W-4||boxes.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]))return 0;boxes.push(q);return 1};
  for(const f of[...(hi||lo)].sort((a,b)=>b.ang-a.ang)){if(d3.geoDistance([v.lon,v.lat],f.lab)>vr||f.id==='AQ')continue;const p=proj(f.lab);if(!p)continue;const n=cname(f.id);x.font='600 13px Onest';const w=x.measureText(n).width;if(f.ang*r*1.05<w||f.ang*r>W*2.2)continue;if(free(p[0],p[1],w,15))labels.push({ll:f.lab,n,c:1})}
  if(v.k>3.4&&window.CITIES){const lim=Math.log2(v.k)*1.55-1,max=v.k>25?1e9:7342;let n=0;for(let i=0;i<Math.min(max,CITIES.length)&&n<46;i++){const c=CITIES[i];if(!(c[7]&&v.k>4)&&c[8]>lim&&!(c[8]===20&&v.k>40))continue;const ll=[c[4],c[3]];if(Math.abs(c[3]-v.lat)>vr*58||d3.geoDistance([v.lon,v.lat],ll)>vr)continue;const p=proj(ll);if(!p||p[0]<0||p[0]>W||p[1]<0||p[1]>H)continue;const nm=cityName(c);x.font='500 12.5px Onest';const w=x.measureText(nm).width;if(free(p[0]+w/2+7,p[1],w+8,14)){labels.push({ll,n:nm,cap:c[7]});n++}}}}
-function drawLabels(){x.textBaseline='middle';const dark=isDark(),m=S.set.mode;for(const l of labels){if(!shown(l.ll))continue;const p=proj(l.ll);if(!p)continue;x.lineWidth=3.2;x.strokeStyle=dark&&m==='mine'?'rgba(4,30,37,.85)':'rgba(255,255,255,.88)';x.fillStyle=dark&&m==='mine'?'#fff':'#06282f';
+function drawLabels(){x.textBaseline='middle';const dark=isDark(),m=S.set.mode;for(const l of labels){if(!shown(l.ll))continue;const p=proj(l.ll);if(!p)continue;x.lineWidth=3.2;x.strokeStyle=dark&&m==='mine'?'rgba(0,0,0,.85)':'rgba(255,255,255,.88)';x.fillStyle=dark&&m==='mine'?'#fff':'#0c0c0c';
   if(l.c){x.font='600 13px Onest';x.textAlign='center';x.strokeText(l.n,p[0],p[1]);x.fillText(l.n,p[0],p[1])}else{x.beginPath();x.arc(p[0],p[1],l.cap?3.2:2.3,0,7);x.fill();x.font=(l.cap?600:500)+' 12.5px Onest';x.textAlign='left';x.strokeText(l.n,p[0]+7,p[1]);x.fillText(l.n,p[0]+7,p[1])}}}
 const imgs={};const img=s=>{if(!imgs[s]){imgs[s]=new Image;imgs[s].onload=draw;imgs[s].src=s}return imgs[s]};
 const iconImg=k=>img('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`));
 function drawPins(){pinsDrawn=[];const g=[],r0=film?1:v.k>70?20:40;for(const p of S.places){if(film&&!film.done.includes(p))continue;const ll=[p.lon,p.lat];if(!shown(ll))continue;const q=proj(ll);if(!q||q[0]<-30||q[0]>W+30||q[1]<-30||q[1]>H+60)continue;const n=g.find(o=>Math.hypot(o.x-q[0],o.y-q[1])<r0);if(n){n.p.push(p)}else g.push({x:q[0],y:q[1],p:[p]})}
  for(const o of g.sort((a,b)=>a.y-b.y)){const lead=o.p.find(p=>p.th)||o.p[0],r=lead.th?20:15,cy=o.y-r-8;pinsDrawn.push({...o,cy,r});
   x.shadowColor='rgba(0,30,40,.4)';x.shadowBlur=9;x.shadowOffsetY=3;x.fillStyle='#fff';x.beginPath();x.moveTo(o.x-6,cy+r-1);x.lineTo(o.x,o.y);x.lineTo(o.x+6,cy+r-1);x.fill();x.beginPath();x.arc(o.x,cy,r+2.5,0,7);x.fill();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
-  x.save();x.beginPath();x.arc(o.x,cy,r,0,7);x.clip();x.fillStyle=lead.want?'#b77900':CATS[lead.cat]?.[1]||'#2fa3b8';x.fillRect(o.x-r,cy-r,2*r,2*r);if(lead.th){const i=img(lead.th);if(i.complete&&i.width)x.drawImage(i,o.x-r,cy-r,2*r,2*r)}else{const i=iconImg(lead.cat);if(i.complete&&i.width)x.drawImage(i,o.x-9,cy-9,18,18)}x.restore();
-  if(o.p.length>1){x.fillStyle='#06282f';x.beginPath();x.arc(o.x+r-1,cy-r+3,10,0,7);x.fill();x.fillStyle='#fff';x.font='600 12px Onest';x.textAlign='center';x.textBaseline='middle';x.fillText(o.p.length,o.x+r-1,cy-r+3.5)}}}
+  x.save();x.beginPath();x.arc(o.x,cy,r,0,7);x.clip();x.fillStyle=lead.want?'#8a8a8a':'#0c0c0c';x.fillRect(o.x-r,cy-r,2*r,2*r);if(lead.th){const i=img(lead.th);if(i.complete&&i.width)x.drawImage(i,o.x-r,cy-r,2*r,2*r)}else{const i=iconImg(lead.cat);if(i.complete&&i.width)x.drawImage(i,o.x-9,cy-9,18,18)}x.restore();
+  if(o.p.length>1){x.fillStyle='#0c0c0c';x.beginPath();x.arc(o.x+r-1,cy-r+3,10,0,7);x.fill();x.fillStyle='#fff';x.font='600 12px Onest';x.textAlign='center';x.textBaseline='middle';x.fillText(o.p.length,o.x+r-1,cy-r+3.5)}}}
 let setT;function settle(){clearTimeout(setT);setT=setTimeout(()=>{moving=false;if(v.k>2)loadHi();layout();draw()},110)}
 function touch(){moving=true;draw();settle()}
 const script=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)});
@@ -78,15 +80,23 @@ cv.onpointerup=cv.onpointercancel=up;
 cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);zoomAt(v.k*Math.exp(-e.deltaY*.0016),e.clientX,e.clientY)},{passive:false});
 cv.onkeydown=e=>{const s=degPx()*60,k=e.key;if(k==='ArrowLeft')v.lon=wrap(v.lon-s);else if(k==='ArrowRight')v.lon=wrap(v.lon+s);else if(k==='ArrowUp')v.lat=clampLat(v.lat+s);else if(k==='ArrowDown')v.lat=clampLat(v.lat-s);else if(k==='+'||k==='=')v.k=clampK(v.k*1.4);else if(k==='-')v.k=clampK(v.k/1.4);else if(k==='Enter'){tap(W/2,H/2-8);return}else return;e.preventDefault();touch()};
 let pick=false;
-function tap(px,py){if(pick||film)return;const h=[...pinsDrawn].reverse().find(p=>S.set.mode==='mine'&&Math.hypot(p.x-px,p.cy-py)<p.r+9);if(h){if(h.p.length>1&&v.k<60&&h.p.some(p=>km(p,h.p[0])>1.5)){const c=d3.geoCentroid({type:'MultiPoint',coordinates:h.p.map(p=>[p.lon,p.lat])}),far=Math.max(...h.p.map(p=>d3.geoDistance(c,[p.lon,p.lat])));fly(c[0],c[1],Math.min(120,Math.max(v.k*1.7,W*.3/(R*far))),800)}else onPins(h.p);return}
+function tap(px,py){if(pick||film)return;const h=[...pinsDrawn].reverse().find(p=>S.set.mode==='mine'&&!friend&&Math.hypot(p.x-px,p.cy-py)<p.r+9);if(h){if(h.p.length>1&&v.k<60&&h.p.some(p=>km(p,h.p[0])>1.5)){const c=d3.geoCentroid({type:'MultiPoint',coordinates:h.p.map(p=>[p.lon,p.lat])}),far=Math.max(...h.p.map(p=>d3.geoDistance(c,[p.lon,p.lat])));fly(c[0],c[1],Math.min(120,Math.max(v.k*1.7,W*.3/(R*far))),800)}else onPins(h.p);return}
  const c=countryAt(at(px,py));if(c)onCountry(c)}
 const isDark=()=>S.set.theme?S.set.theme==='dark':document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-// Small flat world map for the widget and previews.
-function mini(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const y=c.getContext('2d'),s=allStatus(),fc={type:'FeatureCollection',features:lo.filter(f=>f.id!=='AQ').map(f=>f.f)},p=d3.geoNaturalEarth1().rotate([-11,0]).fitExtent([[4,4],[w-4,h-4]],fc),g=d3.geoPath(p,y);
- for(const[k,col]of[['','#5f97a2'],['w','#ffc22e'],['b','#ff6249']]){y.beginPath();for(const f of lo)if(f.id!=='AQ'&&(s[f.id]||'')===k)g(f.f);for(const t of tiny)if(k&&s[t.id]===k){const q=p(t.ll);y.moveTo(q[0]+w/160,q[1]);y.arc(q[0],q[1],w/160,0,7)}y.fillStyle=col;y.fill()}return c}
+// World map made of dots, for the widget. Two transparent layers: all land, and visited (or wanted) countries.
+let dotC;function dots(cols=74){if(dotC)return dotC;const w=cols*8,fc={type:'FeatureCollection',features:lo.filter(f=>f.id!=='AQ').map(f=>f.f)},p=d3.geoNaturalEarth1().rotate([-11,0]).fitWidth(w,fc),b=d3.geoPath(p).bounds(fc),h=Math.ceil(b[1][1]-b[0][1]);p.translate([p.translate()[0]-b[0][0],p.translate()[1]-b[0][1]]);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const y=c.getContext('2d',{willReadFrequently:true}),g=d3.geoPath(p,y),ids=lo.filter(f=>f.id!=='AQ');ids.forEach((f,i)=>{y.fillStyle=`rgb(${(i>>4)*16+8},${(i&15)*16+8},255)`;y.beginPath();g(f.f);y.fill()});
+ const px=y.getImageData(0,0,w,h).data,out=[],has=new Set;for(let r=0;r*8+4<h;r++)for(let q=0;q<cols;q++){const o=((r*8+4)*w+q*8+4)*4;if(px[o+3]<250||px[o+2]<250||px[o]%16!==8||px[o+1]%16!==8)continue;const f=ids[(px[o]>>4)*16+(px[o+1]>>4)];if(f){out.push([q,r,f.id]);has.add(f.id)}}
+ // countries smaller than one dot get the nearest one
+ for(const k in DB.c)if(!has.has(k)&&k!=='AQ'){const d=DB.c[k],a=p(ids.find(f=>f.id===k)?.lab||[d.ll[1],d.ll[0]]);if(a)out.push([Math.floor(a[0]/8),Math.floor(a[1]/8),k])}
+ return dotC={cols,rows:Math.ceil(h/8),out}}
+function mini(w,layer,col){const d=dots(),k=w/d.cols,c=document.createElement('canvas');c.width=w;c.height=Math.ceil(d.rows*k);const y=c.getContext('2d'),s=allStatus(),big={};y.fillStyle=col;for(const[q,r,id]of d.out)if(s[id]==='b')big[q+','+r]=1;
+ for(const[q,r,id]of d.out){const on=big[q+','+r];if(layer==='land'?on:!on)continue;y.beginPath();y.arc((q+.5)*k,(r+.5)*k,k*(on?.46:.3),0,7);y.fill()}return c}
+// Outline of one country, shown when there is no photo of it
+function shape(c,w,h){const f=(hi||lo).find(f=>f.id===c);if(!f)return'';const a=f.lab,p=d3.geoMercator().rotate([-a[0],0]);let best=f.f.geometry.coordinates.filter(pg=>d3.geoDistance(d3.geoCentroid({type:'Polygon',coordinates:pg}),a)<Math.max(.12,f.ang*1.4));if(!best.length)best=f.f.geometry.coordinates;const g={type:'MultiPolygon',coordinates:best};p.fitExtent([[w*.12,h*.1],[w*.84,h*.66]],g);const o=d3.geoPath(p).digits(1)(g)||'';return o.includes('NaN')?'':o}
 return{v,draw,fly,cities,loadHi,mini,isDark,readCss,countryAt,whereIs,
  init(o){({onCountry,onPins,onPress}=o);lo=prep(GEO_LO);tiny=tinyList();addEventListener('resize',size);size();readCss();new MutationObserver(readCss).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',readCss);document.fonts?.ready.then(()=>{layout();draw()})},
- refresh(){layout();draw()},set pick(b){pick=b},set film(f){film=f;draw()},get film(){return film},set focus(c){focus=c;draw()},center:()=>at(W/2+v.ox,H/2-8+v.oy)||[v.lon,v.lat],
+ refresh(){layout();draw()},set pick(b){pick=b},shape,dots,set friend(f){friend=f;draw()},get friend(){return friend},set film(f){film=f;draw()},get film(){return film},set focus(c){focus=c;draw()},center:()=>at(W/2+v.ox,H/2-8+v.oy)||[v.lon,v.lat],
  country(c,oy,ox){const f=(hi||lo).find(f=>f.id===c),d=DB.c[c];if(!f)return fly(d.ll[1],d.ll[0],26,1100,oy,ox);const r=Math.max(.012,f.ang*.75);return fly(f.lab[0],f.lab[1],Math.min(40,Math.max(1.15,W*.34/(R*r))),1100,oy,ox)},R:()=>R}
 })();
 const cityName=c=>(lang==='ru'?c[1]:lang==='uk'?c[2]:c[0])||c[0];

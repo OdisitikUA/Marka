@@ -1,4 +1,4 @@
-# Builds the APK on GitHub. Actions tab > latest run > Artifacts > marka-apk
+# Builds the APK on GitHub. Actions tab > latest run > Artifacts > maptale-apk
 name: Android APK
 on:
   push:
@@ -16,10 +16,20 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
+      # Landmark photos come from Wikimedia Commons. They are kept in the cache until the list changes.
+      - id: photos
+        uses: actions/cache@v4
+        with:
+          path: |
+            www/photos
+            www/data/photos.js
+          key: photos-${{ hashFiles('tools/landmarks.txt', 'tools/photos.mjs') }}
+      - if: steps.photos.outputs.cache-hit != 'true'
+        run: node tools/photos.mjs
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
       - uses: actions/upload-artifact@v4
         with:
-          name: marka-apk
+          name: maptale-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk

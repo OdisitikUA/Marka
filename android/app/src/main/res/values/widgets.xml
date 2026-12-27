@@ -6,7 +6,7 @@
     <string name="widget_map_about">Visited countries on a world map</string>
     <string name="widget_country_about">Visa, exchange rate and eSIM price for one country</string>
     <string name="widget_photo_about">A photo from your trips</string>
-    <string name="widget_open_first">Open Marka once, then come back</string>
+    <string name="widget_open_first">Open Maptale once, then come back</string>
     <string name="widget_choose">Find a country</string>
     <string name="widget_nothing">Nothing found. Try another word.</string>
 </resources>
