@@ -13,12 +13,12 @@ for(let i=0;i<list.length;i+=40){const part=list.slice(i,i+40);for(const lang of
   const map={};for(const m of[...(r.query.normalized||[]),...(r.query.redirects||[])])map[m.from]=m.to;const end=t=>{let n=0;while(map[t]&&n++<4)t=map[t];return t};
   for(const x of part){const p=r.query.pages.find(p=>p.title===end(x.t));if(!p||p.missing){x.miss=true;continue}if(p.pageimage)x.img??=p.pageimage;const l=p.langlinks?.[0]?.title;if(l)x[lang]=l}cont=r.continue||null}while(cont)}}
 // Search on Commons: featured and quality images first, then any large landscape photo
-const NOPE=/map|nasa|satellite|sentinel|orbit|\biss\d|sts\d|logo|flag|stamp|diagram|chart|coat of arms|airport|sign\b|18\d\d|19[0-7]\d/i;
-async function find(q){for(const st of['haswbstatement:P6731=Q63348049','haswbstatement:P6731=Q63348069','']){const r=await api('commons.wikimedia.org',{generator:'search',gsrnamespace:'6',gsrlimit:'20',gsrsearch:`${q} filetype:bitmap ${st}`.trim(),prop:'imageinfo',iiprop:'size|mime'});
- const ok=(r.query?.pages||[]).sort((a,b)=>a.index-b.index).filter(p=>{const i=p.imageinfo?.[0];return i&&i.mime==='image/jpeg'&&i.width>=1200&&i.width/i.height>1.15&&i.width/i.height<2.3&&!NOPE.test(p.title)});if(ok[0]){console.log('SEARCH',q,'|',st?st.slice(-9):'any','|',ok.slice(0,5).map(p=>p.title.slice(5)).join(' ;; '));return ok[0].title.slice(5)}}return''}
+const NOPE=/map|nasa|satellite|sentinel|orbit|\biss\d|sts\d|logo|flag|stamp|diagram|chart|coat of arms|airport|sign\b|\b(18\d\d|19[0-7]\d)\b|interior|inside|ceiling|\bwar\b/i;
+async function find(q){for(const st of['haswbstatement:P6731=Q63348049','haswbstatement:P6731=Q63348069','']){const r=await api('commons.wikimedia.org',{generator:'search',gsrnamespace:'6',gsrlimit:'50',gsrsearch:`${q} filetype:bitmap ${st}`.trim(),prop:'imageinfo',iiprop:'size|mime'});
+ const ok=(r.query?.pages||[]).sort((a,b)=>a.index-b.index).filter(p=>{const i=p.imageinfo?.[0];return i&&i.mime==='image/jpeg'&&i.width>=1200&&i.width/i.height>1.15&&i.width/i.height<2.3&&!NOPE.test(p.title)});if(ok[0]){console.log('SEARCH',q,'|',st?st.slice(-9):'any','|',ok.slice(0,9).map(p=>p.title.slice(5)).join(' ;; '));return ok[0].title.slice(5)}if(!st)console.log('SEARCH',q,'| nothing in',(r.query?.pages||[]).length,'files')}return''}
 for(const x of list)if(x.f?.startsWith('?')){x.f=await find(x.f.slice(1));x.found=true}
 // 2. photo -> address of a 960 px copy, author, licence
-for(const x of list)x.file=(x.f||x.img||'').replace(/_/g,' ');
+for(const x of list)x.file=x.f||(NOPE.test(x.img||'')?'':x.img||'');for(const x of list)x.file=x.file.replace(/_/g,' ');
 const ok=list.filter(x=>x.file);
 for(let i=0;i<ok.length;i+=40){const part=ok.slice(i,i+40),r=await api('commons.wikimedia.org',{titles:part.map(x=>'File:'+x.file).join('|'),prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'960',iiextmetadatafilter:'Artist|LicenseShortName'});
  for(const x of part){const n=(r.query.normalized||[]).find(m=>m.from==='File:'+x.file)?.to||'File:'+x.file,inf=r.query.pages.find(p=>p.title===n)?.imageinfo?.[0];if(!inf)continue;x.url=inf.thumburl||inf.url;x.page=inf.descriptionurl;x.w=inf.width;x.h=inf.height;x.mime=inf.mime;x.a=plain(inf.extmetadata?.Artist?.value).slice(0,60);x.l=plain(inf.extmetadata?.LicenseShortName?.value)}}
