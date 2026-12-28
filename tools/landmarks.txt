@@ -8,14 +8,14 @@ AM Khor Virap
 AG Nelson's Dockyard
 AU Sydney Opera House
 AT Hallstatt
-AZ Baku | ?Baku skyline
+AZ Flame Towers | *
 BI Bujumbura | Cathédrale Regina Mundi de Bujumbura, 2024-2.jpg
 BE Grand-Place
 BJ Ganvie
 BF Sindou | Aerial view Pics de Sindou, Burkina Faso.jpg
 BD Lalbagh Fort
 BG Alexander Nevsky Cathedral, Sofia
-BH Manama | ?Manama
+BH Qal'at al-Bahrain | *
 BS Exuma | Tropic of Cancer, Little Exuma, Bahamas.jpg
 BA Stari Most
 BY Mir Castle Complex
@@ -26,7 +26,7 @@ BB Bathsheba, Barbados
 BN Omar Ali Saifuddien Mosque
 BT Paro Taktsang
 BW Okavango Delta
-CF Boali | ?Chutes de Boali
+CF Boali | *
 CA Moraine Lake
 CH Matterhorn
 CL Torres del Paine National Park
@@ -36,19 +36,19 @@ CM Mount Cameroon
 CD Mount Nyiragongo
 CG Brazzaville | La ville de Brazzaville 01.jpg
 CO Guatapé
-KM Comoros | ?Comores plage
+KM Grande Comore | *
 CV Pico do Fogo
 CR Arenal Volcano
 CU Havana
 CY Petra tou Romiou
 CZ Charles Bridge
 DE Neuschwanstein Castle
-DJ Lake Assal (Djibouti) | ?Lac Assal Djibouti
+DJ Lake Assal (Djibouti) | *
 DM Trafalgar Falls
 DK Nyhavn
 DO Punta Cana | Punta Cana Beach Cabeza De Toro 1.jpg
 DZ Djémila
-EC Cotopaxi | ?Cotopaxi volcano
+EC Cotopaxi | *
 EG Giza pyramid complex
 ER Fiat Tagliero Building
 ES Alhambra
@@ -63,14 +63,14 @@ GB Tower Bridge
 GE Gergeti Trinity Church
 GH Cape Coast Castle
 GN Fouta Djallon | Village de Labé.jpg
-GM The Gambia | ?Gambia beach
-GW Bissagos Islands | ?Bijagos
+GM Banjul | *
+GW Bolama | *
 GQ Malabo | Malabo (16513094965).jpg
 GR Santorini
 GD St. George's, Grenada
-GT Lake Atitlán | ?Lago Atitlán
+GT Tikal | *
 GY Kaieteur Falls
-HK Victoria Harbour | ?Victoria Harbour Hong Kong
+HK Victoria Harbour | *
 HN Copán
 HR Dubrovnik
 HT Citadelle Laferrière
@@ -88,7 +88,7 @@ JO Al-Khazneh
 JP Mount Fuji
 KZ Charyn Canyon | Charyn Canyon, Kazakhstan 03.jpg
 KE Maasai Mara
-KG Song-Köl | ?Song Kul
+KG Song-Köl | *
 KH Angkor Wat
 KI Tarawa | South Tarawa from the air.jpg
 KN Brimstone Hill Fortress National Park
@@ -97,7 +97,7 @@ XK Prizren
 KW Kuwait Towers | Kuwait City Kuwait Towers Panoramic View 1.jpg
 LA Pha That Luang
 LB Raouché
-LR Monrovia | ?Monrovia Liberia view
+LR Monrovia | *
 LY Leptis Magna
 LC Pitons (Saint Lucia)
 LI Vaduz Castle
@@ -107,7 +107,7 @@ LT Trakai Island Castle
 LU Vianden Castle
 LV House of the Blackheads (Riga)
 MO Ruins of Saint Paul's
-MA Hassan II Mosque | ?Hassan II Mosque Casablanca
+MA Hassan II Mosque | *
 MC Monte Carlo Casino
 MD Orheiul Vechi
 MG Avenue of the Baobabs
@@ -120,10 +120,10 @@ MT Valletta
 MM Shwedagon Pagoda
 ME Bay of Kotor
 MN Gorkhi-Terelj National Park
-MZ Bazaruto Archipelago | ?Bazaruto
+MZ Maputo | *
 MR Chinguetti
 MU Le Morne Brabant
-MW Lake Malawi | ?Lake Malawi
+MW Likoma Island | Likoma Island, Lake Malawi 0525.jpg
 MY Petronas Towers | Kuala Lumpur Malaysia Petronas-Twin-Towers-01.jpg
 NA Sossusvlei
 NE Agadez Mosque
@@ -149,12 +149,12 @@ PS Church of the Nativity
 QA Doha | Doha Skyline 01.jpg
 RO Bran Castle
 RU Saint Basil's Cathedral
-RW Lake Kivu | ?Lake Kivu Rwanda
+RW Lake Kivu | *
 SA Hegra | 27, Hegra (Mada'in Salih), Saudi Arabia.jpg
 SD Pyramids of Meroë | Pyramids at Meroe - Sudan.jpg
 SN Gorée
 SG Marina Bay Sands
-SB Solomon Islands | ?Solomon Islands lagoon
+SB Honiara | *
 SL Freetown
 SV Santa Ana Volcano
 SM Guaita
@@ -166,7 +166,7 @@ SR Paramaribo | View from above of the Sint Peter and Paul Cathedral located in 
 SK Bratislava Castle
 SI Lake Bled
 SE Gamla stan
-SZ Eswatini | ?Swaziland mountains
+SZ Mbabane | *
 SC Anse Source d'Argent
 SY Krak des Chevaliers
 TD Ennedi Plateau | Guelta Maya, Ennedi, Tschad.jpg
@@ -176,7 +176,7 @@ TJ Iskanderkul
 TM Darvaza gas crater
 TL Cristo Rei of Dili
 TO Haʻamonga ʻa Maui
-TT Trinidad and Tobago | ?Maracas Beach Trinidad
+TT Maracas Beach | *
 TN Sidi Bou Said
 TR Hagia Sophia
 TV Funafuti | Tuvalu Funafuti atoll beach.jpg
