@@ -34,7 +34,7 @@ CN Great Wall of China
 CI Basilica of Our Lady of Peace | Basilique notre Dame de la Paix de Yamoussoukro 6.jpg
 CM Mount Cameroon
 CD Mount Nyiragongo
-CG Brazzaville | La ville de Brazzaville 01.jpg
+CG Brazzaville | *
 CO Guatapé
 KM Moroni, Comoros | *
 CV Pico do Fogo
@@ -62,7 +62,7 @@ GA Libreville | Libreville bord de mer.jpg
 GB Tower Bridge
 GE Gergeti Trinity Church
 GH Cape Coast Castle
-GN Fouta Djallon | Village de Labé.jpg
+GN Conakry | *
 GM Banjul | *
 GW Bissau | *
 GQ Malabo | Malabo (16513094965).jpg
