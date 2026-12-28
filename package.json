@@ -6,8 +6,9 @@
   "scripts": {
     "start": "npx --yes http-server www -p 8080 -c-1",
     "photos": "node tools/photos.mjs",
+    "three": "esbuild tools/three-entry.js --bundle --minify --format=iife --global-name=THREE --legal-comments=inline --outfile=www/vendor/three.min.js",
     "sync": "cap sync android",
-    "data": "bash tools/fetch.sh && python3 tools/build_data.py && node tools/build_geo.mjs && node tools/build_assets.mjs"
+    "data": "bash tools/fetch.sh && python3 tools/build_data.py && node tools/build_geo.mjs && node tools/build_roads.mjs && node tools/build_assets.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.7.2",
@@ -20,8 +21,10 @@
     "all-the-cities": "^3.1.0",
     "country-flag-icons": "^1.6.20",
     "d3-geo": "^3.1.2",
+    "esbuild": "^0.28.2",
     "lucide-static": "^1.96.0",
     "sharp": "^0.34.5",
+    "three": "^0.188.0",
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",

@@ -8,47 +8,47 @@ AM Khor Virap
 AG Nelson's Dockyard
 AU Sydney Opera House
 AT Hallstatt
-AZ Flame Towers
-BI Lake Tanganyika
+AZ Flame Towers | ?Flame Towers Baku
+BI Lake Tanganyika | ?Lake Tanganyika Burundi beach
 BE Grand-Place
 BJ Ganvie
-BF Domes of Fabedougou
+BF Sindou | ?Sindou peaks
 BD Lalbagh Fort
 BG Alexander Nevsky Cathedral, Sofia
-BH Bahrain World Trade Center
-BS Exuma
+BH Bahrain World Trade Center | ?Bahrain World Trade Center
+BS Exuma | ?Exuma Bahamas beach
 BA Stari Most
 BY Mir Castle Complex
-BZ Great Blue Hole
-BO Salar de Uyuni
+BZ Great Blue Hole | ?Great Blue Hole Belize aerial
+BO Salar de Uyuni | ?Salar de Uyuni
 BR Christ the Redeemer (statue)
 BB Bathsheba, Barbados
 BN Omar Ali Saifuddien Mosque
 BT Paro Taktsang
 BW Okavango Delta
-CF Dzanga-Sangha Special Reserve
+CF Boali | ?Boali falls
 CA Moraine Lake
 CH Matterhorn
 CL Torres del Paine National Park
 CN Great Wall of China
-CI Basilica of Our Lady of Peace
+CI Basilica of Our Lady of Peace | ?Basilica Yamoussoukro
 CM Mount Cameroon
 CD Mount Nyiragongo
-CG Odzala-Kokoua National Park
+CG Brazzaville | ?Brazzaville
 CO Guatapé
-KM Mohéli
+KM Comoros | ?Comoros beach
 CV Pico do Fogo
 CR Arenal Volcano
 CU Havana
 CY Petra tou Romiou
 CZ Charles Bridge
 DE Neuschwanstein Castle
-DJ Lake Assal (Djibouti)
+DJ Lake Assal (Djibouti) | ?Lac Assal Djibouti
 DM Trafalgar Falls
 DK Nyhavn
-DO Punta Cana
+DO Punta Cana | ?Punta Cana beach
 DZ Djémila
-EC Cotopaxi
+EC Cotopaxi | ?Cotopaxi volcano
 EG Giza pyramid complex
 ER Fiat Tagliero Building
 ES Alhambra
@@ -58,19 +58,19 @@ FI Helsinki Cathedral
 FJ Mamanuca Islands
 FR Eiffel Tower
 FM Nan Madol
-GA Loango National Park
+GA Loango National Park | ?Loango Gabon
 GB Tower Bridge
 GE Gergeti Trinity Church
 GH Cape Coast Castle
-GN Fouta Djallon
-GM Kachikally Crocodile Pool
-GW Bissagos Islands
-GQ Malabo Cathedral
+GN Fouta Djallon | ?Fouta Djallon
+GM Gambia River | ?Gambia river
+GW Bissagos Islands | ?Bijagós
+GQ Malabo | ?Malabo cathedral
 GR Santorini
 GD St. George's, Grenada
-GT Lake Atitlán
+GT Lake Atitlán | ?Lake Atitlán
 GY Kaieteur Falls
-HK Victoria Harbour
+HK Victoria Harbour | ?Victoria Harbour Hong Kong night
 HN Copán
 HR Dubrovnik
 HT Citadelle Laferrière
@@ -79,25 +79,25 @@ ID Borobudur
 IN Taj Mahal
 IE Cliffs of Moher
 IR Nasir-ol-Molk Mosque
-IQ Malwiya Minaret
+IQ Great Mosque of Samarra | ?Samarra minaret
 IS Skógafoss
 IL Old City (Jerusalem)
 IT Colosseum
 JM Dunn's River Falls
 JO Al-Khazneh
 JP Mount Fuji
-KZ Kolsai Lakes
+KZ Charyn Canyon | ?Charyn Canyon
 KE Maasai Mara
-KG Issyk-Kul
+KG Issyk-Kul | ?Issyk-Kul
 KH Angkor Wat
-KI Tarawa
+KI Tarawa | ?Kiribati Tarawa
 KN Brimstone Hill Fortress National Park
 KR Gyeongbokgung
 XK Prizren
-KW Kuwait Towers
+KW Kuwait Towers | ?Kuwait Towers
 LA Pha That Luang
 LB Raouché
-LR Ducor Hotel
+LR Monrovia | ?Monrovia
 LY Leptis Magna
 LC Pitons (Saint Lucia)
 LI Vaduz Castle
@@ -107,11 +107,11 @@ LT Trakai Island Castle
 LU Vianden Castle
 LV House of the Blackheads (Riga)
 MO Ruins of Saint Paul's
-MA Hassan II Mosque
+MA Hassan II Mosque | ?Hassan II Mosque Casablanca
 MC Monte Carlo Casino
 MD Orheiul Vechi
 MG Avenue of the Baobabs
-MV Maldives
+MV Maldives | ?Maldives island aerial
 MX Chichen Itza
 MH Majuro
 MK Church of St. John at Kaneo
@@ -120,11 +120,11 @@ MT Valletta
 MM Shwedagon Pagoda
 ME Bay of Kotor
 MN Gorkhi-Terelj National Park
-MZ Bazaruto Archipelago
+MZ Bazaruto Archipelago | ?Bazaruto
 MR Chinguetti
 MU Le Morne Brabant
-MW Lake Malawi
-MY Petronas Towers
+MW Lake Malawi | ?Lake Malawi beach
+MY Petronas Towers | ?Petronas Towers Kuala Lumpur
 NA Sossusvlei
 NE Agadez Mosque
 NG Zuma Rock
@@ -134,9 +134,9 @@ NO Geirangerfjord
 NP Mount Everest
 NR Anibare Bay
 NZ Milford Sound
-OM Sultan Qaboos Grand Mosque
+OM Sultan Qaboos Grand Mosque | ?Sultan Qaboos Grand Mosque
 PK Badshahi Mosque
-PA Panama Canal
+PA Casco Viejo, Panama | ?Casco Viejo Panama
 PE Machu Picchu
 PH Mayon
 PW Rock Islands
@@ -146,53 +146,53 @@ KP Juche Tower
 PT Belém Tower
 PY Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue
 PS Church of the Nativity
-QA Museum of Islamic Art, Doha
+QA Doha | ?Doha skyline
 RO Bran Castle
 RU Saint Basil's Cathedral
-RW Volcanoes National Park
-SA Mada'in Salih
-SD Pyramids of Meroë
+RW Lake Kivu | ?Lake Kivu Rwanda
+SA Hegra | ?Mada'in Saleh
+SD Pyramids of Meroë | ?Meroe pyramids
 SN Gorée
 SG Marina Bay Sands
-SB Marovo Lagoon
+SB Solomon Islands | ?Solomon Islands lagoon
 SL Freetown
 SV Santa Ana Volcano
 SM Guaita
-SO Laas Geel
+SO Laas Geel | ?Laas Geel
 RS Church of Saint Sava
 SS White Nile
 ST Pico Cão Grande
-SR Saint Peter and Paul Basilica, Paramaribo
+SR Paramaribo | ?Paramaribo cathedral
 SK Bratislava Castle
 SI Lake Bled
 SE Gamla stan
-SZ Mantenga Falls
+SZ Eswatini | ?Eswatini landscape
 SC Anse Source d'Argent
 SY Krak des Chevaliers
-TD Ennedi Plateau
+TD Ennedi Plateau | ?Ennedi
 TG Koutammakou
 TH Wat Arun
 TJ Iskanderkul
 TM Darvaza gas crater
 TL Cristo Rei of Dili
 TO Haʻamonga ʻa Maui
-TT Maracas Beach
+TT Maracas Beach | ?Maracas beach Trinidad
 TN Sidi Bou Said
 TR Hagia Sophia
-TV Funafuti
-TW Taipei 101
+TV Funafuti | ?Funafuti lagoon
+TW Taipei 101 | ?Taipei 101
 TZ Mount Kilimanjaro
 UG Murchison Falls
 UA Saint Sophia Cathedral, Kyiv
-UY Palacio Salvo
+UY Palacio Salvo | ?Palacio Salvo Montevideo
 US Statue of Liberty
 UZ Registan
 VA St. Peter's Basilica
 VC Tobago Cays
-VE Angel Falls
+VE Angel Falls | ?Salto Ángel
 VN Hạ Long Bay
 VU Mount Yasur
-WS To-Sua Ocean Trench
+WS Samoa | ?To Sua Ocean Trench
 YE Shibam
 ZA Table Mountain
 ZM Victoria Falls

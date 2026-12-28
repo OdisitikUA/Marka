@@ -10,5 +10,5 @@ for s in $(python3 -c "import json;print(' '.join(p['slug'] for p in json.load(o
 curl -sf -o tidy_main.csv $G/imorte/passport-index-data/main/passport-index-tidy-iso2.csv
 curl -sf -o ppp-gdp.csv $G/datasets/ppp/main/data/ppp-gdp.csv
 curl -sf -o population.csv $G/datasets/population/main/data/population.csv
-for f in ne_10m_admin_0_countries ne_10m_admin_0_countries_ukr ne_10m_populated_places; do curl -sf -o $f.json $G/nvkelso/natural-earth-vector/master/geojson/$f.geojson; done
+for f in ne_10m_admin_0_countries ne_10m_admin_0_countries_ukr ne_10m_populated_places ne_10m_roads ne_50m_lakes ne_50m_rivers_lake_centerlines; do curl -sf -o $f.json $G/nvkelso/natural-earth-vector/master/geojson/$f.geojson; done
 echo "Data is in tools/cache"

@@ -1,7 +1,7 @@
 // The globe: canvas, d3-geo. Two border sets: light one while moving, detailed one when still and close.
 const M=(()=>{
 const cv=document.getElementById('map'),x=cv.getContext('2d');
-const v={lon:22,lat:34,k:1,oy:0,ox:0};let W,H,R,dpr,proj,lo,hi,hiLoading,moving=false,raf=0,labels=[],anim=0,pins=[],pinsDrawn=[],onCountry,onPins,onPress,film=null;
+const v={lon:22,lat:34,k:1,oy:0,ox:0};let W,H,R,dpr,proj,lo,hi,hiLoading,moving=false,raf=0,labels=[],anim=0,pins=[],pinsDrawn=[],onCountry,onPins,onPress,onMark,film=null;
 const css={};const readCss=()=>{const p=document.createElement('i');document.body.append(p);for(const k of['ink','card']){p.style.color=`var(--${k})`;css[k]=getComputedStyle(p).color}p.remove();for(const k of PK)css[k]=pcol(k);document.documentElement.style.setProperty('--sky',css.sky);hatchP=null;draw()};
 let hatchP=null;const hatch=(y,k)=>{const n=Math.round(6*k),c=document.createElement('canvas');c.width=c.height=n;const z=c.getContext('2d');z.fillStyle=isDark()?'#3b3b3b':'#fff';z.fillRect(0,0,n,n);z.strokeStyle=isDark()?'#fff':'#0c0c0c';z.lineWidth=1.7*k;for(const d of[-n,0,n]){z.beginPath();z.moveTo(d-1,n+1);z.lineTo(d+n+1,-1);z.stroke()}return y.createPattern(c,'repeat')};
 const ink=c=>{if(c!==HATCH)return c;if(!hatchP){hatchP=hatch(x,dpr);hatchP.setTransform(new DOMMatrix().scale(1/dpr))}return hatchP};
@@ -19,6 +19,26 @@ const viewR=()=>{const r=Math.hypot(W,H)/2/(R*v.k);return S.set.flat?Math.min(3.
 function colour(c){if(friend){const a=st[c]==='b',b=friend.b.includes(c);return a&&b?css.been:b?css.want:a?'#8f8f8f':css.land}const m=S.set.mode;if(m==='mine'){const s=st[c];return s==='b'?css.been:s==='w'?css.want:css.land}
  if(m==='visa'){const r=visa(c);return r?vcol(r.q):css.land}const d=DB.c[c]||{};const val=m==='price'?d.pl:d.sim;return val==null?css.land:ramp()[bin(val,m==='price'?PB:SB)]}
 let st={},friend=null;
+// Lakes, rivers and roads. Lines are kept as points on a unit sphere, which is the fastest way to turn them.
+let water=null,roads=null,roadsP;
+const unpack=a=>{let x=0,y=0;const n=a.length/2,P=new Float32Array(n*3),L=[];for(let i=0;i<n;i++){x+=a[2*i];y+=a[2*i+1];const lo=x/500/57.29578,la=y/500/57.29578,c=Math.cos(la);P[3*i]=c*Math.cos(lo);P[3*i+1]=c*Math.sin(lo);P[3*i+2]=Math.sin(la);L.push([x/500,y/500])}
+ let cx=0,cy=0,cz=0;for(let i=0;i<n;i++){cx+=P[3*i];cy+=P[3*i+1];cz+=P[3*i+2]}const l=Math.hypot(cx,cy,cz)||1;cx/=l;cy/=l;cz/=l;let m=1;for(let i=0;i<n;i++)m=Math.min(m,P[3*i]*cx+P[3*i+1]*cy+P[3*i+2]*cz);return{P,n,cx,cy,cz,r:Math.acos(Math.max(-1,m)),L}};
+function loadWater(){return script('data/geo_water.js').then(()=>{water={riv:WATER.riv.map(unpack),lakes:prep2(WATER.lakes)};window.WATER=null;draw()}).catch(()=>{})}
+const prep2=l=>l.map(c=>{let f={type:'Polygon',coordinates:c};if(d3.geoArea(f)>6)f={type:'Polygon',coordinates:c.map(r=>[...r].reverse())};const a=d3.geoCentroid(f);return{f,c:a,r:Math.max(...f.coordinates[0].map(p=>d3.geoDistance(a,p)))}}).filter(l=>d3.geoArea(l.f)<6);
+function loadRoads(){return roadsP??=script('data/geo_roads.js').then(()=>{roads=ROADS.map(t=>t.map(unpack));window.ROADS=null;draw()}).catch(()=>roadsP=null)}
+// Adds the visible lines of a list to the current path
+function trace(list,vr){const l0=v.lon/57.29578,p0=v.lat/57.29578,cl=Math.cos(l0),sl=Math.sin(l0),cp=Math.cos(p0),sp=Math.sin(p0),X=cp*cl,Y=cp*sl,Z=sp,r=R*v.k,ox=W/2+v.ox,oy=H/2-8+v.oy;x.beginPath();
+ for(const o of list){if(Math.acos(Math.max(-1,Math.min(1,o.cx*X+o.cy*Y+o.cz*Z)))>vr+o.r)continue;if(S.set.flat){let up=true,q;for(const p of o.L){const a=proj(p);if(!a||(q&&Math.abs(a[0]-q[0])>W)){up=true;q=a;continue}up?x.moveTo(a[0],a[1]):x.lineTo(a[0],a[1]);up=false;q=a}continue}
+  const P=o.P;let up=true;for(let i=0;i<o.n*3;i+=3){const d=P[i]*cl+P[i+1]*sl;if(P[i+2]*sp+d*cp<.02){up=true;continue}const a=ox+r*(P[i+1]*cl-P[i]*sl),b=oy-r*(P[i+2]*cp-d*sp);up?x.moveTo(a,b):x.lineTo(a,b);up=false}}}
+function drawWater(path,vr,ctr){if(!water||v.k<1.6)return;x.fillStyle=css.sea;x.strokeStyle=css.edge;x.lineWidth=.6;x.beginPath();for(const l of water.lakes)if(d3.geoDistance(ctr,l.c)<vr+l.r&&(v.k>4||l.r>.012))path(l.f);x.fill();x.stroke();if(v.k<2.6||moving&&v.k<5)return;trace(water.riv,vr);x.strokeStyle=css.sea2;x.lineWidth=Math.min(2.4,.6+Math.log2(v.k)*.28);x.stroke()}
+function drawRoads(vr){if(!roads||S.set.roads===false||v.k<4.5)return;const z=Math.log2(v.k),dark=isDark(),lv=[[0,4.5],[1,9],[2,17]].filter(([i,k])=>v.k>=k&&(!moving||i===0||v.k>20*i));x.lineCap='round';
+ for(const[i]of[...lv].reverse()){trace(roads[i],vr);const w=Math.max(.7,[.5,.3,.1][i]+(z-2)*[.42,.32,.24][i]);if(i===0&&v.k>14&&!moving){x.strokeStyle=dark?'#000':'#fff';x.lineWidth=w+2;x.stroke()}x.strokeStyle=dark?['#b4b4b4','#8c8c8c','#707070'][i]:['#6a6a6a','#8b8b8b','#a5a5a5'][i];x.lineWidth=w;x.stroke()}}
+// 3D landmarks: the important ones first, and no two on top of each other
+let marks=[];
+function placeMarks(){marks=[];if(!LM.on||S.set.marks===false||S.set.mode!=='mine'||friend)return;const z=Math.log2(Math.max(1,v.k)),size=Math.min(112,(30+z*13)*(W>700?1.2:1)),lim=v.k<1.7?1:v.k<3.4?2:3,f=S.set.flat?.42:1;
+ for(const l of LM.LIST){if(l.rank>lim)continue;const a=d3.geoDistance([v.lon,v.lat],l.ll);if(!S.set.flat&&a>1.3)continue;const p=proj(l.ll);if(!p||p[0]<-size||p[0]>W+size||p[1]<-10||p[1]>H+size)continue;if(marks.some(m=>Math.abs(m.x-p[0])<size*.8&&Math.abs(m.y-p[1])<size*.62))continue;marks.push({l,x:p[0],y:p[1]-size*.1,size,yaw:.6+(l.lon-v.lon)/57.3*1.3+(p[0]-W/2)/W*.7})}
+ marks.sort((a,b)=>a.y-b.y)}
+function drawMarks(){placeMarks();if(!marks.length)return;const im=LM.render(marks,W,H,dpr);if(im)x.drawImage(im,0,0,W,H)}
 function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(W)paint()})}
 function paint(){st=allStatus();setup();x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
  const path=d3.geoPath(proj,x),cx=W/2+v.ox,cy=H/2-8+v.oy,r=R*v.k;
@@ -32,15 +52,16 @@ function paint(){st=allStatus();setup();x.setTransform(dpr,0,0,dpr,0,0);x.clearR
  for(const f of set)if(vis(f))(groups[colour(f.id)]??=[]).push(f);
  x.lineJoin='round';
  for(const col in groups){x.beginPath();for(const f of groups[col])path(f.f);x.fillStyle=ink(col);x.fill();x.strokeStyle=css.edge;x.lineWidth=near?.9:.6;x.stroke()}
+ drawWater(path,vr,ctr);drawRoads(vr);
  // tiny countries as dots
  for(const c of tiny){const px=c.ang*r*(S.set.flat?.42:1);if(px>9||d3.geoDistance(ctr,c.ll)>(S.set.flat?vr:Math.min(vr,1.5)))continue;const s=st[c.id];if(S.set.mode==='mine'&&!s&&!friend?.b.includes(c.id)&&v.k<3)continue;const p=proj(c.ll);if(!p)continue;x.beginPath();x.arc(p[0],p[1],s?4.5:3.4,0,7);x.fillStyle=ink(colour(c.id));x.fill();x.strokeStyle=css.edge;x.lineWidth=1;x.stroke()}
  const d=film?film.done:S.set.mode==='mine'&&!friend?dated():[];
  if(d.length>1){x.beginPath();path({type:'LineString',coordinates:d.map(p=>[p.lon,p.lat])});x.lineCap='round';x.setLineDash([]);x.strokeStyle=isDark()?'rgba(0,0,0,.55)':'rgba(255,255,255,.75)';x.lineWidth=4;x.stroke();x.strokeStyle=css.ink;x.lineWidth=2;x.setLineDash([2,7]);x.stroke();x.setLineDash([])}
- drawLabels();if((S.set.mode==='mine'&&!friend)||film)drawPins();
+ if(!pick)drawMarks();drawLabels();if((S.set.mode==='mine'&&!friend)||film)drawPins();
  if(focus&&!film){const f=(hi||lo).find(f=>f.id===focus);if(f){x.beginPath();path(f.f);x.strokeStyle=css.ink;x.lineWidth=2.4;x.stroke()}}}
 const grat=d3.geoGraticule().step([20,20])();let tiny=[],focus=null;
 const shown=ll=>S.set.flat||d3.geoDistance([v.lon,v.lat],ll)<1.45;
-function layout(){labels=[];if(v.k<1.9)return;setup();const vr=viewR(),r=R*v.k*(S.set.flat?.42:1),boxes=[],free=(a,b,w,h)=>{const q=[a-w/2-4,b-h/2-2,a+w/2+4,b+h/2+2];if(q[0]<4||q[2]>W-4||boxes.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]))return 0;boxes.push(q);return 1};
+function layout(){labels=[];if(v.k<1.9)return;setup();const vr=viewR(),r=R*v.k*(S.set.flat?.42:1),boxes=[],free=(a,b,w,h)=>{const q=[a-w/2-4,b-h/2-2,a+w/2+4,b+h/2+2];if(q[0]<4||q[2]>W-4||boxes.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]))return 0;boxes.push(q);return 1};placeMarks();for(const m of marks)boxes.push([m.x-m.size*.4,m.y-m.size*.8,m.x+m.size*.4,m.y+m.size*.04]);
  for(const f of[...(hi||lo)].sort((a,b)=>b.ang-a.ang)){if(d3.geoDistance([v.lon,v.lat],f.lab)>vr||f.id==='AQ')continue;const p=proj(f.lab);if(!p)continue;const n=cname(f.id);x.font='600 13px Onest';const w=x.measureText(n).width;if(f.ang*r*1.05<w||f.ang*r>W*2.2)continue;if(free(p[0],p[1],w,15))labels.push({ll:f.lab,n,c:1})}
  if(v.k>3.4&&window.CITIES){const lim=Math.log2(v.k)*1.55-1,max=v.k>25?1e9:7342;let n=0;for(let i=0;i<Math.min(max,CITIES.length)&&n<46;i++){const c=CITIES[i];if(!(c[7]&&v.k>4)&&c[8]>lim&&!(c[8]===20&&v.k>40))continue;const ll=[c[4],c[3]];if(Math.abs(c[3]-v.lat)>vr*58||d3.geoDistance([v.lon,v.lat],ll)>vr)continue;const p=proj(ll);if(!p||p[0]<0||p[0]>W||p[1]<0||p[1]>H)continue;const nm=cityName(c);x.font='500 12.5px Onest';const w=x.measureText(nm).width;if(free(p[0]+w/2+7,p[1],w+8,14)){labels.push({ll,n:nm,cap:c[7]});n++}}}}
 function drawLabels(){x.textBaseline='middle';const dark=isDark(),m=S.set.mode;for(const l of labels){if(!shown(l.ll))continue;const p=proj(l.ll);if(!p)continue;x.lineWidth=3.2;x.strokeStyle=dark&&m==='mine'?'rgba(0,0,0,.85)':'rgba(255,255,255,.88)';x.fillStyle=dark&&m==='mine'?'#fff':'#0c0c0c';
@@ -52,7 +73,7 @@ function drawPins(){pinsDrawn=[];const g=[],r0=film?1:v.k>70?20:40;for(const p o
   x.shadowColor='rgba(0,30,40,.4)';x.shadowBlur=9;x.shadowOffsetY=3;x.fillStyle='#fff';x.beginPath();x.moveTo(o.x-6,cy+r-1);x.lineTo(o.x,o.y);x.lineTo(o.x+6,cy+r-1);x.fill();x.beginPath();x.arc(o.x,cy,r+2.5,0,7);x.fill();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
   x.save();x.beginPath();x.arc(o.x,cy,r,0,7);x.clip();x.fillStyle=lead.want?'#8a8a8a':'#0c0c0c';x.fillRect(o.x-r,cy-r,2*r,2*r);if(lead.th){const i=img(lead.th);if(i.complete&&i.width)x.drawImage(i,o.x-r,cy-r,2*r,2*r)}else{const i=iconImg(lead.cat);if(i.complete&&i.width)x.drawImage(i,o.x-9,cy-9,18,18)}x.restore();
   if(o.p.length>1){x.fillStyle='#0c0c0c';x.beginPath();x.arc(o.x+r-1,cy-r+3,10,0,7);x.fill();x.fillStyle='#fff';x.font='600 12px Onest';x.textAlign='center';x.textBaseline='middle';x.fillText(o.p.length,o.x+r-1,cy-r+3.5)}}}
-let setT;function settle(){clearTimeout(setT);setT=setTimeout(()=>{moving=false;if(v.k>2)loadHi();layout();draw()},110)}
+let setT;function settle(){clearTimeout(setT);setT=setTimeout(()=>{moving=false;if(v.k>2)loadHi();if(v.k>3.6&&S.set.roads!==false)loadRoads();layout();draw()},110)}
 function touch(){moving=true;draw();settle()}
 const script=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.append(e)});
 let cityP;const cities=()=>cityP??=script('data/cities.js').then(()=>{layout();draw()});
@@ -81,6 +102,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);zo
 cv.onkeydown=e=>{const s=degPx()*60,k=e.key;if(k==='ArrowLeft')v.lon=wrap(v.lon-s);else if(k==='ArrowRight')v.lon=wrap(v.lon+s);else if(k==='ArrowUp')v.lat=clampLat(v.lat+s);else if(k==='ArrowDown')v.lat=clampLat(v.lat-s);else if(k==='+'||k==='=')v.k=clampK(v.k*1.4);else if(k==='-')v.k=clampK(v.k/1.4);else if(k==='Enter'){tap(W/2,H/2-8);return}else return;e.preventDefault();touch()};
 let pick=false;
 function tap(px,py){if(pick||film)return;const h=[...pinsDrawn].reverse().find(p=>S.set.mode==='mine'&&!friend&&Math.hypot(p.x-px,p.cy-py)<p.r+9);if(h){if(h.p.length>1&&v.k<60&&h.p.some(p=>km(p,h.p[0])>1.5)){const c=d3.geoCentroid({type:'MultiPoint',coordinates:h.p.map(p=>[p.lon,p.lat])}),far=Math.max(...h.p.map(p=>d3.geoDistance(c,[p.lon,p.lat])));fly(c[0],c[1],Math.min(120,Math.max(v.k*1.7,W*.3/(R*far))),800)}else onPins(h.p);return}
+ const k=[...marks].reverse().find(m=>Math.abs(m.x-px)<m.size*.42&&py<m.y+8&&py>m.y-m.size*Math.min(1,m.l.h*.95));if(k){onMark(k.l);return}
  const c=countryAt(at(px,py));if(c)onCountry(c)}
 const isDark=()=>S.set.theme?S.set.theme==='dark':document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
 // World map made of dots, for the widget. Two transparent layers: all land, and visited (or wanted) countries.
@@ -94,8 +116,8 @@ function mini(w,layer,col){const d=dots(),k=w/d.cols,c=document.createElement('c
  for(const[q,r,id]of d.out){const on=big[q+','+r];if(layer==='land'?on:!on)continue;y.beginPath();y.arc((q+.5)*k,(r+.5)*k,k*(on?.46:.3),0,7);y.fill()}return c}
 // Outline of one country, shown when there is no photo of it
 function shape(c,w,h){const f=(hi||lo).find(f=>f.id===c);if(!f)return'';const a=f.lab,p=d3.geoMercator().rotate([-a[0],0]);let best=f.f.geometry.coordinates.filter(pg=>d3.geoDistance(d3.geoCentroid({type:'Polygon',coordinates:pg}),a)<Math.max(.12,f.ang*1.4));if(!best.length)best=f.f.geometry.coordinates;const g={type:'MultiPolygon',coordinates:best};p.fitExtent([[w*.12,h*.1],[w*.84,h*.66]],g);const o=d3.geoPath(p).digits(1)(g)||'';return o.includes('NaN')?'':o}
-return{v,draw,fly,cities,loadHi,mini,isDark,readCss,countryAt,whereIs,
- init(o){({onCountry,onPins,onPress}=o);lo=prep(GEO_LO);tiny=tinyList();addEventListener('resize',size);size();readCss();new MutationObserver(readCss).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',readCss);document.fonts?.ready.then(()=>{layout();draw()})},
+return{v,draw,fly,cities,loadHi,loadWater,loadRoads,extras(){LM.load().then(()=>{layout();draw()}).catch(()=>{})},mini,isDark,readCss,countryAt,whereIs,
+ init(o){({onCountry,onPins,onPress,onMark}=o);lo=prep(GEO_LO);tiny=tinyList();addEventListener('resize',size);size();readCss();new MutationObserver(readCss).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',readCss);document.fonts?.ready.then(()=>{layout();draw()})},
  refresh(){layout();draw()},set pick(b){pick=b},shape,dots,set friend(f){friend=f;draw()},get friend(){return friend},set film(f){film=f;draw()},get film(){return film},set focus(c){focus=c;draw()},center:()=>at(W/2+v.ox,H/2-8+v.oy)||[v.lon,v.lat],
  country(c,oy,ox){const f=(hi||lo).find(f=>f.id===c),d=DB.c[c];if(!f)return fly(d.ll[1],d.ll[0],26,1100,oy,ox);const r=Math.max(.012,f.ang*.75);return fly(f.lab[0],f.lab[1],Math.min(40,Math.max(1.15,W*.34/(R*r))),1100,oy,ox)},R:()=>R}
 })();
