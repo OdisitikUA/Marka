@@ -36,7 +36,7 @@ CM Mount Cameroon
 CD Mount Nyiragongo
 CG Brazzaville | La ville de Brazzaville 01.jpg
 CO Guatapé
-KM Grande Comore | *
+KM Moroni, Comoros | *
 CV Pico do Fogo
 CR Arenal Volcano
 CU Havana
@@ -64,13 +64,13 @@ GE Gergeti Trinity Church
 GH Cape Coast Castle
 GN Fouta Djallon | Village de Labé.jpg
 GM Banjul | *
-GW Bolama | *
+GW Bissau | *
 GQ Malabo | Malabo (16513094965).jpg
 GR Santorini
 GD St. George's, Grenada
 GT Tikal | *
 GY Kaieteur Falls
-HK Victoria Harbour | *
+HK Hong Kong | *
 HN Copán
 HR Dubrovnik
 HT Citadelle Laferrière
@@ -176,7 +176,7 @@ TJ Iskanderkul
 TM Darvaza gas crater
 TL Cristo Rei of Dili
 TO Haʻamonga ʻa Maui
-TT Maracas Beach | *
+TT Port of Spain | *
 TN Sidi Bou Said
 TR Hagia Sophia
 TV Funafuti | Tuvalu Funafuti atoll beach.jpg

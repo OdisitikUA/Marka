@@ -14,7 +14,7 @@ for(let i=0;i<list.length;i+=40){const part=list.slice(i,i+40);for(const lang of
   const map={};for(const m of[...(r.query.normalized||[]),...(r.query.redirects||[])])map[m.from]=m.to;const end=t=>{let n=0;while(map[t]&&n++<4)t=map[t];return t};
   for(const x of part){const p=r.query.pages.find(p=>p.title===end(x.t));if(!p||p.missing){x.miss=true;continue}if(p.pageimage)x.img??=p.pageimage;const l=p.langlinks?.[0]?.title;if(l)x[lang]=l}cont=r.continue||null}while(cont)}}
 // Maps, satellite images and logos are not what we want
-const NOPE=/map|nasa|satellite|sentinel|orbit|\biss\d|sts\d|logo|flag|stamp|diagram|chart|coat of arms|airport|sign\b|\b(18\d\d|19[0-7]\d)\b|interior|inside|ceiling|\bwar\b/i;
+const NOPE=/\bmap\b|nasa|satellite|sentinel|orbit|\biss\d|sts\d|logo|flag|stamp|diagram|chart|coat of arms|airport|sign\b|\b(18\d\d|19[0-7]\d)\b|interior|inside|ceiling|\bwar\b/i;
 // Wikidata keeps one picked photo for each place. It is used where the article has none, or where the list says "| *"
 const need=list.filter(x=>x.f==='*'||!x.f&&(!x.img||NOPE.test(x.img)||!/\.jpe?g$/i.test(x.img)));
 for(let i=0;i<need.length;i+=40){const part=need.slice(i,i+40),r=await api('www.wikidata.org',{action:'wbgetentities',sites:'enwiki',titles:part.map(x=>x.t).join('|'),props:'claims|sitelinks',sitefilter:'enwiki',redirects:'yes'});
