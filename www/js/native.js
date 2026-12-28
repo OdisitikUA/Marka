@@ -1,4 +1,10 @@
 // Bridge to the Android part (MarkaPlugin.java). On the web every call is a no-op.
+// The app opened as its own website (GitHub Pages), for example from the iPhone home screen
+const WEB=!(window.Capacitor&&window.Capacitor.isNativePlatform?.())&&!window.claude&&/\.github\.io$|^localhost$|^127\./.test(location.hostname);
+if(WEB&&'serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Share dialog where there is one (iPhone), otherwise an ordinary download
+async function webSave(name,data){const f=new File([data],name,{type:'application/json'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw e}
+ const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 const Native=(()=>{const C=window.Capacitor,on=!!(C&&C.isNativePlatform&&C.isNativePlatform()),android=on&&C.getPlatform()==='android';
 const call=(m,o={})=>C.nativePromise('Marka',m,o);let timer;
 const text=(c)=>{const d=DB.c[c],v=visa(c),r={c,n:cname(c),f:String.fromCodePoint(...[...c].map(l=>127397+l.charCodeAt())),s:allStatus()[c]||''};

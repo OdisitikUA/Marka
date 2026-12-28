@@ -31,7 +31,11 @@
 
 Добавить: вкладка «Паспорт» или карточка страны в приложении, либо долгое нажатие на экран «Домой» > Виджеты > Maptale. Сначала один раз откройте приложение.
 
-## iPhone позже (нужен Mac с Xcode)
+## iPhone без Mac: сайт
+
+Адрес: https://odisitikua.github.io/Marka/ (один раз включить: Settings > Pages > Source: GitHub Actions). Откройте в Safari, «Поделиться» > «На экран Домой». Обновляется сам при каждом изменении в ветке main.
+
+## iPhone как приложение (нужен Mac с Xcode)
 
     npm install @capacitor/ios@8.7.2
     npx cap add ios
