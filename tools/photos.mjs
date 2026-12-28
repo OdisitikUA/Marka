@@ -4,7 +4,8 @@ import fs from 'fs';
 import sharp from 'sharp';
 const UA={headers:{'User-Agent':'MaptaleBuild/1.1 (https://github.com/OdisitikUA/Marka)'}},wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function get(u,kind='json',n=0){const r=await fetch(u,UA).catch(e=>({ok:false,status:e.message}));if(r.ok)return kind==='json'?r.json():Buffer.from(await r.arrayBuffer());if(n>4)throw new Error(r.status+' '+u.slice(0,140));await wait((Number(r.headers?.get('retry-after'))||2**n*2)*1000);return get(u,kind,n+1)}
-const api=(host,o)=>get(`https://${host}/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',maxlag:'5',...o}));
+// Wikimedia answers "busy" with status 200 and an error field: wait and ask again
+async function api(host,o,n=0){const r=await get(`https://${host}/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',...o}));if(!r.error)return r;if(n>6)throw new Error(r.error.code+' '+r.error.info);await wait(3000*(n+1));return api(host,o,n+1)}
 const list=fs.readFileSync('tools/landmarks.txt','utf8').trim().split('\n').map(l=>{const[a,f]=l.split('|').map(s=>s.trim());return{c:a.slice(0,2),t:a.slice(3),f}});
 const plain=s=>(s||'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 fs.mkdirSync('www/photos',{recursive:true});

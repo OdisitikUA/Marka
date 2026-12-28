@@ -8,47 +8,47 @@ AM Khor Virap
 AG Nelson's Dockyard
 AU Sydney Opera House
 AT Hallstatt
-AZ Flame Towers | ?Flame Towers
-BI Lake Tanganyika | ?Bujumbura
+AZ Baku | ?Baku skyline
+BI Bujumbura | Cathédrale Regina Mundi de Bujumbura, 2024-2.jpg
 BE Grand-Place
 BJ Ganvie
-BF Sindou | ?Sindou
+BF Sindou | Aerial view Pics de Sindou, Burkina Faso.jpg
 BD Lalbagh Fort
 BG Alexander Nevsky Cathedral, Sofia
-BH Bahrain World Trade Center | ?Manama skyline
-BS Exuma | ?Exuma
+BH Manama | ?Manama
+BS Exuma | Tropic of Cancer, Little Exuma, Bahamas.jpg
 BA Stari Most
 BY Mir Castle Complex
-BZ Great Blue Hole | ?Blue Hole Belize
-BO Salar de Uyuni | ?Salar de Uyuni
+BZ Great Blue Hole | Great Blue Hole Belize.jpg
+BO Salar de Uyuni | Reflection on the Salar de Uyuni, bolivia.jpg
 BR Christ the Redeemer (statue)
 BB Bathsheba, Barbados
 BN Omar Ali Saifuddien Mosque
 BT Paro Taktsang
 BW Okavango Delta
-CF Boali | ?Boali
+CF Boali | ?Chutes de Boali
 CA Moraine Lake
 CH Matterhorn
 CL Torres del Paine National Park
 CN Great Wall of China
-CI Basilica of Our Lady of Peace | ?Basilique Notre-Dame de la Paix Yamoussoukro
+CI Basilica of Our Lady of Peace | Basilique notre Dame de la Paix de Yamoussoukro 6.jpg
 CM Mount Cameroon
 CD Mount Nyiragongo
-CG Brazzaville | ?Brazzaville
+CG Brazzaville | La ville de Brazzaville 01.jpg
 CO Guatapé
-KM Comoros | ?Mitsamiouli
+KM Comoros | ?Comores plage
 CV Pico do Fogo
 CR Arenal Volcano
 CU Havana
 CY Petra tou Romiou
 CZ Charles Bridge
 DE Neuschwanstein Castle
-DJ Lake Assal (Djibouti) | ?Lake Assal
+DJ Lake Assal (Djibouti) | ?Lac Assal Djibouti
 DM Trafalgar Falls
 DK Nyhavn
-DO Punta Cana | ?Punta Cana
+DO Punta Cana | Punta Cana Beach Cabeza De Toro 1.jpg
 DZ Djémila
-EC Cotopaxi | ?Cotopaxi
+EC Cotopaxi | ?Cotopaxi volcano
 EG Giza pyramid complex
 ER Fiat Tagliero Building
 ES Alhambra
@@ -58,19 +58,19 @@ FI Helsinki Cathedral
 FJ Mamanuca Islands
 FR Eiffel Tower
 FM Nan Madol
-GA Loango National Park | ?Libreville
+GA Libreville | Libreville bord de mer.jpg
 GB Tower Bridge
 GE Gergeti Trinity Church
 GH Cape Coast Castle
-GN Fouta Djallon | ?Fouta Djallon
-GM Gambia River | ?Banjul
-GW Bissagos Islands | ?Bubaque
-GQ Malabo | ?Malabo cathedral
+GN Fouta Djallon | Village de Labé.jpg
+GM The Gambia | ?Gambia beach
+GW Bissagos Islands | ?Bijagos
+GQ Malabo | Malabo (16513094965).jpg
 GR Santorini
 GD St. George's, Grenada
-GT Lake Atitlán | ?Atitlán
+GT Lake Atitlán | ?Lago Atitlán
 GY Kaieteur Falls
-HK Victoria Harbour | ?Victoria Harbour
+HK Victoria Harbour | ?Victoria Harbour Hong Kong
 HN Copán
 HR Dubrovnik
 HT Citadelle Laferrière
@@ -79,25 +79,25 @@ ID Borobudur
 IN Taj Mahal
 IE Cliffs of Moher
 IR Nasir-ol-Molk Mosque
-IQ Great Mosque of Samarra | ?Malwiya
+IQ Great Mosque of Samarra | The spiral minaret in Samarra.jpg
 IS Skógafoss
 IL Old City (Jerusalem)
 IT Colosseum
 JM Dunn's River Falls
 JO Al-Khazneh
 JP Mount Fuji
-KZ Charyn Canyon | ?Charyn Canyon
+KZ Charyn Canyon | Charyn Canyon, Kazakhstan 03.jpg
 KE Maasai Mara
-KG Issyk-Kul | ?Issyk Kul
+KG Song-Köl | ?Song Kul
 KH Angkor Wat
-KI Tarawa | ?Kiribati Tarawa
+KI Tarawa | South Tarawa from the air.jpg
 KN Brimstone Hill Fortress National Park
 KR Gyeongbokgung
 XK Prizren
-KW Kuwait Towers | ?Kuwait Towers
+KW Kuwait Towers | Kuwait City Kuwait Towers Panoramic View 1.jpg
 LA Pha That Luang
 LB Raouché
-LR Monrovia | ?Monrovia Liberia
+LR Monrovia | ?Monrovia Liberia view
 LY Leptis Magna
 LC Pitons (Saint Lucia)
 LI Vaduz Castle
@@ -107,11 +107,11 @@ LT Trakai Island Castle
 LU Vianden Castle
 LV House of the Blackheads (Riga)
 MO Ruins of Saint Paul's
-MA Hassan II Mosque | ?Hassan II Mosque
+MA Hassan II Mosque | ?Hassan II Mosque Casablanca
 MC Monte Carlo Casino
 MD Orheiul Vechi
 MG Avenue of the Baobabs
-MV Maldives | ?Maldives beach
+MV Maldives | Diamonds Thudufushi Beach and Water Villas, May 2017 -09.jpg
 MX Chichen Itza
 MH Majuro
 MK Church of St. John at Kaneo
@@ -123,8 +123,8 @@ MN Gorkhi-Terelj National Park
 MZ Bazaruto Archipelago | ?Bazaruto
 MR Chinguetti
 MU Le Morne Brabant
-MW Lake Malawi | ?Cape Maclear
-MY Petronas Towers | ?Petronas Towers Kuala Lumpur
+MW Lake Malawi | ?Lake Malawi
+MY Petronas Towers | Kuala Lumpur Malaysia Petronas-Twin-Towers-01.jpg
 NA Sossusvlei
 NE Agadez Mosque
 NG Zuma Rock
@@ -134,9 +134,9 @@ NO Geirangerfjord
 NP Mount Everest
 NR Anibare Bay
 NZ Milford Sound
-OM Sultan Qaboos Grand Mosque | ?Sultan Qaboos Grand Mosque
+OM Sultan Qaboos Grand Mosque | Sultan Qaboos Grand Mosque - Outside.jpg
 PK Badshahi Mosque
-PA Casco Viejo, Panama | ?Panama City skyline
+PA Panama City | Panama City Skyline 1.jpg
 PE Machu Picchu
 PH Mayon
 PW Rock Islands
@@ -146,53 +146,53 @@ KP Juche Tower
 PT Belém Tower
 PY Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue
 PS Church of the Nativity
-QA Doha | ?Doha skyline
+QA Doha | Doha Skyline 01.jpg
 RO Bran Castle
 RU Saint Basil's Cathedral
-RW Lake Kivu | ?Kigali
-SA Hegra | ?Mada'in Saleh
-SD Pyramids of Meroë | ?Meroe pyramids
+RW Lake Kivu | ?Lake Kivu Rwanda
+SA Hegra | 27, Hegra (Mada'in Salih), Saudi Arabia.jpg
+SD Pyramids of Meroë | Pyramids at Meroe - Sudan.jpg
 SN Gorée
 SG Marina Bay Sands
-SB Solomon Islands | ?Honiara
+SB Solomon Islands | ?Solomon Islands lagoon
 SL Freetown
 SV Santa Ana Volcano
 SM Guaita
-SO Laas Geel | ?Laas Geel
+SO Laas Geel | Laas Geel Cave with Rock Art, September 2022.jpg
 RS Church of Saint Sava
 SS White Nile
 ST Pico Cão Grande
-SR Paramaribo | ?Paramaribo cathedral
+SR Paramaribo | View from above of the Sint Peter and Paul Cathedral located in Paramaribo, Suriname.jpg
 SK Bratislava Castle
 SI Lake Bled
 SE Gamla stan
-SZ Eswatini | ?Swaziland landscape
+SZ Eswatini | ?Swaziland mountains
 SC Anse Source d'Argent
 SY Krak des Chevaliers
-TD Ennedi Plateau | ?Ennedi
+TD Ennedi Plateau | Guelta Maya, Ennedi, Tschad.jpg
 TG Koutammakou
 TH Wat Arun
 TJ Iskanderkul
 TM Darvaza gas crater
 TL Cristo Rei of Dili
 TO Haʻamonga ʻa Maui
-TT Maracas Beach | ?Maracas Bay
+TT Trinidad and Tobago | ?Maracas Beach Trinidad
 TN Sidi Bou Said
 TR Hagia Sophia
-TV Funafuti | ?Funafuti
-TW Taipei 101 | ?Taipei 101 skyline
+TV Funafuti | Tuvalu Funafuti atoll beach.jpg
+TW Taipei 101 | Taipei Taiwan Taipei-101-Tower-01.jpg
 TZ Mount Kilimanjaro
 UG Murchison Falls
 UA Saint Sophia Cathedral, Kyiv
-UY Palacio Salvo | ?Palacio Salvo
+UY Palacio Salvo | Palacio Salvo Montevideo-Uruguay.JPG
 US Statue of Liberty
 UZ Registan
 VA St. Peter's Basilica
 VC Tobago Cays
-VE Angel Falls | ?Salto Angel
+VE Angel Falls | Salto del Angel-Canaima-Venezuela18.JPG
 VN Hạ Long Bay
 VU Mount Yasur
-WS Samoa | ?Lalomanu
+WS Lalomanu | Beach fales at Lalomanu beach, Upolu, Samoa - August 2016.jpg
 YE Shibam
 ZA Table Mountain
 ZM Victoria Falls
