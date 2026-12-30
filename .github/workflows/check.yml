@@ -1,0 +1,15 @@
+# Checks the live website: street map, models, photos
+name: Check website
+on:
+  workflow_dispatch:
+  push:
+    branches: [maptale]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: mkdir /tmp/c && cp tools/check_site.mjs /tmp/c && cd /tmp/c && npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps chromium && node check_site.mjs
