@@ -1,14 +1,17 @@
 package app.marka.travel;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.util.Base64;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -119,6 +122,52 @@ public class MarkaPlugin extends Plugin {
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.getString("text", ""));
         getActivity().startActivity(Intent.createChooser(send, "Maptale"));
         call.resolve();
+    }
+
+    /** Starts recording the way for Explore. The web part has asked for the location permission before this. */
+    @PluginMethod
+    public void trackStart(PluginCall call) {
+        Context c = getContext();
+        boolean ok = c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            || c.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        if (!ok) {
+            call.reject("No location permission");
+            return;
+        }
+        // Without this permission recording still works, only the notification is hidden.
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && getActivity() != null) {
+            getActivity().requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, 71);
+        }
+        WidgetData.prefs(c).edit()
+            .putString("trackTitle", call.getString("title", "Maptale"))
+            .putString("trackText", call.getString("text", ""))
+            .putString("trackStop", call.getString("stop", "Stop"))
+            .commit();
+        TrackService.want(c, true);
+        try {
+            ContextCompat.startForegroundService(c, new Intent(c, TrackService.class));
+            call.resolve();
+        } catch (Exception e) {
+            TrackService.want(c, false);
+            call.reject("Recording did not start: " + e.getMessage(), e);
+        }
+    }
+
+    @PluginMethod
+    public void trackStop(PluginCall call) {
+        TrackService.want(getContext(), false);
+        getContext().stopService(new Intent(getContext(), TrackService.class));
+        call.resolve();
+    }
+
+    /** Hands over the points recorded since the last call. */
+    @PluginMethod
+    public void trackPull(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("points", TrackService.take(getContext()));
+        r.put("running", TrackService.running);
+        r.put("wanted", TrackService.wanted(getContext()));
+        call.resolve(r);
     }
 
     private static void write(File f, byte[] b) throws java.io.IOException {

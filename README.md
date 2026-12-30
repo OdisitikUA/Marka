@@ -75,3 +75,11 @@
 Данные вшиты в приложение и сами не обновляются.
 
 Идентификатор приложения остался `app.marka.travel`, чтобы новая версия ставилась поверх старой и сохраняла места.
+
+## Version 3.0
+
+- Street map: vector tiles from [OpenFreeMap](https://openfreemap.org) (© OpenMapTiles, data © OpenStreetMap contributors), drawn by MapLibre GL JS (BSD-3). It needs internet; without it the app shows its own simple map.
+- Explore: `www/js/explore.js` and, on Android, `TrackService.java`. Off until the person starts it. The location history is stored only on the device.
+- Languages: `www/js/i18n.js` (Russian, Ukrainian, English) and `tools/lang/*.txt`. Run `node tools/langs.mjs` after a change.
+- 3D models: `www/js/landmarks.js`, their photos: `tools/models.txt`.
+- After adding files to `www`, run `node tools/build_sw.mjs`.

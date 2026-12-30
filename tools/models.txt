@@ -1,0 +1,103 @@
+eiffel Eiffel Tower
+bigben Big Ben
+colosseum Colosseum
+pyramids Giza pyramid complex
+taj Taj Mahal
+liberty Statue of Liberty
+opera Sydney Opera House
+burj Burj Khalifa
+wall Great Wall of China
+fuji Mount Fuji
+brandenburg Brandenburg Gate
+neuschwanstein Neuschwanstein Castle
+sagrada Sagrada Família
+parthenon Parthenon
+pisa Leaning Tower of Pisa
+stonehenge Stonehenge
+chichen Chichen Itza
+angkor Angkor Wat
+petronas Petronas Towers | Kuala Lumpur Malaysia Petronas-Twin-Towers-01.jpg
+marina Marina Bay Sands
+hagia Hagia Sophia
+sugarloaf Sugarloaf Mountain
+machu Machu Picchu
+moai Moai
+windmill Kinderdijk
+basil Saint Basil's Cathedral
+sophia Saint Sophia Cathedral, Kyiv
+kilimanjaro Mount Kilimanjaro
+table Table Mountain
+uluru Uluru
+matterhorn Matterhorn
+goldengate Golden Gate Bridge
+cntower CN Tower
+heaven Temple of Heaven
+torii Itsukushima Shrine
+hassan Hassan II Mosque | *
+baobab Avenue of the Baobabs
+belem Belém Tower
+borobudur Borobudur
+arun Wat Arun
+hallgrim Hallgrímskirkja
+obelisk Obelisco de Buenos Aires
+djenne Great Mosque of Djenné
+tyn Church of Our Lady before Týn
+budapest Hungarian Parliament Building
+vienna St. Stephen's Cathedral, Vienna
+warsaw Palace of Culture and Science
+wawel Wawel Castle
+copenhagen Nyhavn
+stockholm Stockholm City Hall
+borgund Borgund Stave Church
+helsinki Helsinki Cathedral
+tallinn Walls of Tallinn
+riga House of the Black Heads (Riga)
+trakai Trakai Island Castle
+cashel Rock of Cashel
+brussels Grand-Place
+bratislava Bratislava Castle
+bled Lake Bled
+dubrovnik Walls of Dubrovnik
+mostar Stari Most
+stsava Church of Saint Sava
+nevsky Alexander Nevsky Cathedral, Sofia
+bran Bran Castle
+swallow Swallow's Nest (Crimea)
+gergeti Gergeti Trinity Church
+baku Flame Towers | *
+registan Registan
+baiterek Baiterek (monument)
+ger Yurt
+seoul Gyeongbokgung
+halong Hạ Long Bay
+luang Pha That Luang
+shwedagon Shwedagon Pagoda
+boudha Boudhanath
+sigiriya Sigiriya
+badshahi Badshahi Mosque
+petra Al-Khazneh
+azadi Azadi Tower
+lalibela Church of Saint George, Lalibela
+mara Maasai Mara
+zuma Zuma Rock
+capitolio El Capitolio
+lajas Las Lajas Shrine
+arenal Arenal Volcano
+auckland Sky Tower (Auckland)
+fiji Mamanuca Islands
+capitol United States Capitol
+seattle Space Needle
+edinburgh Edinburgh Castle
+michel Mont-Saint-Michel
+florence Florence Cathedral
+cologne Cologne Cathedral
+alhambra Alhambra
+santorini Santorini | *
+cappadocia Cappadocia
+shanghai Oriental Pearl Tower
+lotus Lotus Temple
+taipei Taipei 101 | Taipei Taiwan Taipei-101-Tower-01.jpg
+mayon Mayon
+kingdom Kingdom Centre
+zimbabwe Great Zimbabwe
+hanoi One Pillar Pagoda

@@ -23,7 +23,7 @@ jobs:
           path: |
             www/photos
             www/data/photos.js
-          key: photos-${{ hashFiles('tools/landmarks.txt', 'tools/photos.mjs') }}
+          key: photos-${{ hashFiles('tools/landmarks.txt', 'tools/models.txt', 'tools/photos.mjs') }}
       - if: steps.photos.outputs.cache-hit != 'true'
         run: node tools/photos.mjs
       - run: npx cap sync android

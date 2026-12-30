@@ -14,10 +14,13 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<div id="street" aria-hidden="true"></div>
 <canvas id="map" tabindex="0"></canvas>
 <header id="top"></header>
 <div id="tools"></div>
 <div id="legend"></div>
+<div id="xp" hidden></div>
+<p id="attr"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
 <main id="page" hidden></main>
 <div id="pick" hidden></div>
 <div id="film" hidden></div>
@@ -36,11 +39,14 @@
 <script src="data/flags.js"></script>
 <script src="data/photos.js"></script>
 <script src="data/geo_lo.js"></script>
+<script src="data/langs.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/store.js"></script>
 <script src="js/landmarks.js"></script>
+<script src="js/street.js"></script>
 <script src="js/map.js"></script>
 <script src="js/native.js"></script>
+<script src="js/explore.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

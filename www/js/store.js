@@ -7,16 +7,17 @@ const run=(st,mode,f)=>new Promise((ok,no)=>{const x=db.transaction(st,mode),q=f
 const get=(s,k)=>db?run(s,'readonly',o=>o.get(k)):Promise.resolve(mem[s][k]);
 const put=(s,k,v)=>db?run(s,'readwrite',o=>o.put(v,k)):(mem[s][k]=v,Promise.resolve());
 const del=(s,k)=>db?run(s,'readwrite',o=>o.delete(k)):(delete mem[s][k],Promise.resolve());
-return{
+return{get:k=>get('kv',k),put:(k,v)=>put('kv',k,v),
  async load(){try{db=await open()}catch{S.ok=false}
   for(const k of['places','status','friends','set']){const v=await get('kv',k).catch(()=>0);if(v)S[k]=k==='set'?{...S.set,...v}:v}
   // first start of version 2: euros by default, one passport becomes a list of home countries
   if(S.set.v<2){if(S.set.cur==='USD')S.set.cur='EUR';S.set.homes??=S.set.pass?[S.set.pass]:[];S.set.v=2}
-  S.set.homes??=[];S.set.pass=S.set.homes[0]||'';S.set.id||=uid();
+  if(!canCmp(S.set.cmp))S.set.cmp='GB';S.set.homes??=[];S.set.pass=S.set.homes[0]||'';S.set.id||=uid();
   navigator.storage?.persist?.().catch(()=>{})},
  save(...ks){return Promise.all(ks.map(k=>put('kv',k,JSON.parse(JSON.stringify(S[k])))))},
  photo:id=>get('photos',id),putPhoto:(id,b)=>put('photos',id,b),delPhoto:id=>del('photos',id)}})();
-const CMP=['GB','DE','FR','ES'];
+// A country can be compared with any other one that has price data
+const canCmp=c=>DB.c[c]?.pl>0&&DB.c[c].ar>0;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // Country status: a visited place always makes its country visited.
 function cst(c){let r=S.status[c]||'';for(const p of S.places)if(p.c===c){if(!p.want)return'b';r=r||'w'}return r}
@@ -38,6 +39,8 @@ const PAL={mono:[['#ffffff','#ececec','#d3d3d3','#ffffff','#a3a3a3','#0c0c0c',HA
  ocean:[['#e0ebfb','#a5c5f2','#7ba5e2','#f8fbff','#9ab7de','#173fa5','#ff9a1f'],['#050d1f','#10275a','#0a1a3f','#33518f','#0c1e49','#a9c8ff','#ffb14a']]};
 const pal=()=>PAL[S.set.map]||PAL.mono,mono=()=>pal()===PAL.mono;
 const pcol=k=>pal()[M.isDark()?1:0][PK.indexOf(k)];
+// Home country on the black and white map, and the way walked in Explore
+const homeCol=()=>M.isDark()?'#5b93ff':'#2563eb',trackCol=()=>'#ff5a1f';
 // CSS background for a legend square: the hatch needs a gradient
 const sw=c=>c===HATCH?`repeating-linear-gradient(45deg,${M.isDark()?'#fff':'#0c0c0c'} 0 2px,${M.isDark()?'#3b3b3b':'#fff'} 2px 5px)`:c;
 const VCOL={f:'#167d53',m:'#167d53',h:'#2b7f93',t:'#8fce6d',a:'#f4d03c',e:'#f5a03a',v:'#c93a23',p:'#c93a23',x:'#4a1626',u:'#9fb3b8'};

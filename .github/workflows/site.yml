@@ -29,7 +29,7 @@ jobs:
           path: |
             www/photos
             www/data/photos.js
-          key: photos-${{ hashFiles('tools/landmarks.txt', 'tools/photos.mjs') }}
+          key: photos-${{ hashFiles('tools/landmarks.txt', 'tools/models.txt', 'tools/photos.mjs') }}
       - if: steps.photos.outputs.cache-hit != 'true'
         run: npm ci && node tools/photos.mjs
       - run: sed -i "s/__V__/${GITHUB_SHA::10}/" www/sw.js
