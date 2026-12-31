@@ -14,7 +14,7 @@ return{get:k=>get('kv',k),put:(k,v)=>put('kv',k,v),
   if(S.set.v<2){if(S.set.cur==='USD')S.set.cur='EUR';S.set.homes??=S.set.pass?[S.set.pass]:[];S.set.v=2}
   if(!canCmp(S.set.cmp))S.set.cmp='GB';S.set.homes??=[];S.set.pass=S.set.homes[0]||'';S.set.id||=uid();
   navigator.storage?.persist?.().catch(()=>{})},
- save(...ks){return Promise.all(ks.map(k=>put('kv',k,JSON.parse(JSON.stringify(S[k])))))},
+ save(...ks){Online.changed(ks);return Promise.all(ks.map(k=>put('kv',k,JSON.parse(JSON.stringify(S[k])))))},
  photo:id=>get('photos',id),putPhoto:(id,b)=>put('photos',id,b),delPhoto:id=>del('photos',id)}})();
 // A country can be compared with any other one that has price data
 const canCmp=c=>DB.c[c]?.pl>0&&DB.c[c].ar>0;

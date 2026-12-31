@@ -83,3 +83,10 @@
 - Languages: `www/js/i18n.js` (Russian, Ukrainian, English) and `tools/lang/*.txt`. Run `node tools/langs.mjs` after a change.
 - 3D models: `www/js/landmarks.js`, their photos: `tools/models.txt`.
 - After adding files to `www`, run `node tools/build_sw.mjs`.
+
+## Maptale online
+
+- `server/schema.sql`: the whole server, for a Supabase project. Tests: `npm i --no-save @electric-sql/pglite && node server/test.mjs`; `server/mock.mjs` is a stand-in server for tests on one computer.
+- `www/js/online.js`: the app side. While `ONLINE.url` is empty, the online part is hidden and nothing is sent.
+- In Supabase, Authentication > Sign In / Providers > Email: "Confirm email" must be off, because people sign in with a nickname.
+- Never put the secret (service_role) key in this repository. Only the publishable key belongs in the app.

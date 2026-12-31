@@ -201,3 +201,5 @@ html[data-tab=explore] #tools{bottom:auto;top:calc(var(--t) + 14px)}
 @media(min-width:900px){body:has(#sheet:not([hidden])) #xp{left:466px}}
 .head h1{overflow-wrap:normal;hyphens:manual;font-size:min(30px,7.2vw);min-width:0}.head .btn{flex:none;font-size:15px}
 #xp dd{font-size:16px;white-space:nowrap}
+
+.on1 h3{display:flex;align-items:center;gap:9px;font-size:18px}.on1 form input{min-width:0;min-height:48px;border-radius:24px;padding:10px 18px;background:var(--card2);border:0;color:var(--ink);font:inherit}.on1 .li .btn{min-height:44px;padding:6px 14px}:root{--bad:light-dark(#b3261e,#ff8a80)}

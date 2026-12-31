@@ -28,6 +28,7 @@ const V='maptale-__V__',CORE=[
 'js/landmarks.js',
 'js/map.js',
 'js/native.js',
+'js/online.js',
 'js/store.js',
 'js/street.js',
 'vendor/d3-array.min.js',
