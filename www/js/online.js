@@ -1,6 +1,6 @@
 // Maptale online: account, friends and the same data on every device. The app works without it; everything is kept on the device first.
 // Server: Supabase, its rules are in server/schema.sql. The key below is the public one, it is meant to be in the app.
-const ONLINE={url:'',key:''};
+const ONLINE={url:'https://phfyrbhktlywnezadfwm.supabase.co',key:'sb_publishable_9NtoUvSlzVBV-hA2Gr7_nQ_cx4M9-ma'};
 const Online=(()=>{
 const DOM='@odisitikua.github.io'; // makes an address out of a nickname; nothing is ever mailed there
 let o=null,box={in:[],out:[],blocked:[]},busy=null,again=false,timer=0,mute=false,err='',refreshing=null;

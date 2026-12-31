@@ -1,4 +1,4 @@
-# Checks the live website: street map, models, photos
+# Checks accounts, friends and sync on the real server, then the live website
 name: Check website
 on:
   workflow_dispatch:
@@ -12,4 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: mkdir /tmp/c && cp tools/check_site.mjs /tmp/c && cd /tmp/c && npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps chromium && node check_site.mjs
+      - run: mkdir /tmp/c && cp tools/check_*.mjs /tmp/c && cd /tmp/c && npm init -y >/dev/null && npm i playwright && npx playwright install --with-deps chromium
+      - run: node /tmp/c/check_online.mjs "$PWD/www"
+      - run: node /tmp/c/check_site.mjs

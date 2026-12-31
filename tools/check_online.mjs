@@ -1,0 +1,24 @@
+// Checks accounts, sync and friends on the real server with two test accounts, which are deleted at the end.
+import{chromium}from'playwright';import http from'http';import fs from'fs';import path from'path';
+const ROOT=process.argv[2]||'www',MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2'};
+http.createServer((q,r)=>{const f=path.join(ROOT,q.url.split('?')[0].replace(/\/$/,'/index.html'));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':MIME[path.extname(f)]||'text/plain'});r.end(b||'')})}).listen(8100);
+const b=await chromium.launch(),id=Math.random().toString(36).slice(2,9),A='test_a'+id,B='test_b'+id,pw='Pw-'+crypto.randomUUID();let bad=0,n=0;const ok=(l,v)=>{n++;if(!v)bad++;console.log(v?'ok  ':'FAIL',l)},all=[];
+const dev=async name=>{const c=await b.newContext({viewport:{width:390,height:844},locale:'en-GB',serviceWorkers:'block'}),g=await c.newPage();g.on('pageerror',e=>{bad++;console.log('ERR',name,e.message)});g.on('response',async r=>{if(r.url().includes('supabase')&&r.status()>=400)console.log('  http',name,r.status(),new URL(r.url()).pathname,(await r.text().catch(()=>'')).slice(0,200))});await g.goto('http://localhost:8100/');await g.waitForTimeout(1500);await g.evaluate(()=>A.start());all.push(g);return g};
+const sign=async(g,k,nick,p)=>{await g.evaluate(k=>{closeSheet(true);go('friends');A.oform(k)},k);await g.fill('#onick',nick);await g.fill('#opass',p);await g.click('#sheet form button.btn');await g.waitForTimeout(3500);return g.evaluate(()=>document.querySelector('#oerr')?.textContent||'')};
+const sync=g=>g.evaluate(()=>Online.sync());
+try{const a=await dev('A');await a.evaluate(()=>{S.set.name='Test Anna';setHomes(['UA']);setStatus('PL','b')});const e=await sign(a,'new',A,pw);ok('sign up '+e,await a.evaluate(()=>Online.on));if(!await a.evaluate(()=>Online.on))throw new Error('no account: is "Confirm email" off in Supabase?');
+ await a.evaluate(async()=>{S.places.push(cleanPlace({id:'pl1',name:'Lviv',cat:'city',c:'UA',lat:49.84,lon:24.03,note:'secret'}));await Store.save('places');await Online.sync()});
+ const a2=await dev('A2');ok('wrong password',/Wrong/.test(await sign(a2,'in',A,'wrong-password')));await sign(a2,'in',A,pw);ok('second device has the data',await a2.evaluate(()=>S.status.PL==='b'&&S.places[0]?.note==='secret'&&S.set.homes[0]==='UA'));
+ await a2.evaluate(()=>setStatus('IT','w'));await a.evaluate(()=>setStatus('FR','b'));await sync(a2);await sync(a);await sync(a2);ok('changes from both merge',await a.evaluate(()=>S.status.IT==='w'&&S.status.FR==='b')&&await a2.evaluate(()=>S.status.FR==='b'&&S.status.IT==='w'));
+ const c=await dev('B');ok('nickname taken',/taken/.test(await sign(c,'new',A,pw)));ok('sign up B '+await sign(c,'new',B,pw),await c.evaluate(()=>Online.on));
+ await c.evaluate(()=>closeSheet(true));await c.fill('#oask',A);await c.click('[data-f=ask] button');await c.waitForTimeout(1500);await a.evaluate(()=>go('friends'));await sync(a);await a.waitForTimeout(500);await a.click('text=Accept');await a.waitForTimeout(2000);await sync(c);
+ ok('friend sees lists, not places or notes',await c.evaluate(()=>S.friends[0]?.n==='Test Anna'&&S.friends[0].b.includes('FR')&&S.friends[0].pl===null&&!JSON.stringify(S.friends).includes('secret')));
+ await a.evaluate(()=>setStatus('JP','b'));await a.waitForTimeout(5000);await sync(c);ok('friend updates by itself',await c.evaluate(()=>S.friends[0].b.includes('JP')));
+ await a.evaluate(()=>A.oset('sharePl','1'));await a.waitForTimeout(2500);await sync(c);ok('places after switching on, no notes',await c.evaluate(()=>S.friends[0].pl?.[0]?.name==='Lviv'&&!JSON.stringify(S.friends).includes('secret')));
+ await a.reload();await a.waitForTimeout(3500);ok('still signed in after restart',await a.evaluate(()=>Online.on&&S.friends.length===1));
+ for(const t of['profiles','vault','shared'])ok('table closed: '+t,(await c.evaluate(async t=>{const o=await Store.get('online');return(await fetch(ONLINE.url+'/rest/v1/'+t+'?select=*',{headers:{apikey:ONLINE.key,authorization:'Bearer '+o.at}})).status},t))>=400);
+ ok('closed without sign-in',(await c.evaluate(async()=>(await fetch(ONLINE.url+'/rest/v1/rpc/friends_get',{method:'POST',headers:{apikey:ONLINE.key,'content-type':'application/json'},body:'{}'})).status))>=400);
+ await c.evaluate(()=>A.odelok());await c.waitForTimeout(2500);ok('account B deleted',!await c.evaluate(()=>Online.on));await sync(a);ok('and gone from friends',await a.evaluate(()=>S.friends.length===0));
+}catch(e){bad++;console.log('STOP',e.message)}
+for(const g of all)if(await g.evaluate(()=>Online.on).catch(()=>0)){await g.evaluate(()=>A.odelok());await g.waitForTimeout(2500);console.log('cleaned',!await g.evaluate(()=>Online.on))}
+console.log(`${n} checks, ${bad} problems`);await b.close();process.exit(bad?1:0);
