@@ -1,7 +1,11 @@
 // Bridge to the Android part (MarkaPlugin.java). On the web every call is a no-op.
 // The app opened as its own website (GitHub Pages), for example from the iPhone home screen
 const WEB=!(window.Capacitor&&window.Capacitor.isNativePlatform?.())&&!window.claude&&/\.github\.io$|^localhost$|^127\./.test(location.hostname);
-if(WEB&&'serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(WEB&&'serviceWorker'in navigator)addEventListener('load',()=>{const sw=navigator.serviceWorker,old=!!sw.controller;let fresh=false;
+ // A new version is ready: show it at once, or when the app is put away if something is open or being typed
+ const show=()=>{if(fresh&&(document.hidden||!stack.length&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))){fresh=false;X.flush().finally(()=>location.reload())}};
+ if(old)sw.addEventListener('controllerchange',()=>{fresh=true;show()});document.addEventListener('visibilitychange',show);
+ sw.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})});
 // Share dialog where there is one (iPhone), otherwise an ordinary download
 async function webSave(name,data){const f=new File([data],name,{type:'application/json'});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw e}
  const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}

@@ -44,4 +44,4 @@ addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.m
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!=='maptale-photos').map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
  if(u.pathname.includes('/photos/')){e.respondWith(caches.open('maptale-photos').then(async c=>{const h=await c.match(e.request);if(h)return h;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));return}
- e.respondWith(caches.open(V).then(async c=>await c.match(e.request,{ignoreSearch:true})||(e.request.mode==='navigate'?await c.match('./'):null)||fetch(e.request)))});
+ e.respondWith(caches.open(V).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request).catch(async x=>{const h=e.request.mode==='navigate'&&await c.match('./');if(h)return h;throw x})))});
